@@ -1,32 +1,79 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Thumbs, Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Swiper as SwiperType } from "swiper/types";
 import "swiper/swiper-bundle.css";
-import { MdOutlineHeadsetMic } from "react-icons/md";
-import {
-  RiMoneyDollarBoxLine,
-  RiShieldKeyholeLine,
-  RiSpeedUpFill,
-} from "react-icons/ri";
-import { Button, Image } from "@heroui/react";
+import { Progress } from "@heroui/react";
+import Slide from "../Slide/Slide";
 
 const Slider = () => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType>();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [remainingTime, setRemainingTime] = useState<number>(5.0);
+  const [remainingTime, setRemainingTime] = useState<number>(4.5);
+
+  // Состояние для отслеживания текущего времени автоплея
+  const [autoplayActive, setAutoplayActive] = useState(true);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsReady(true);
     }, 10);
-
     return () => clearTimeout(timeout);
   }, []);
+
+  // Обновляем remainingTime при изменении activeIndex
+  useEffect(() => {
+    if (isReady) {
+      setRemainingTime(4.5); // Сбрасываем таймер при смене слайда
+    }
+  }, [activeIndex, isReady]);
+
+  // Таймер для обновления remainingTime каждые 100мс
+  useEffect(() => {
+    if (!autoplayActive || !isReady) return;
+
+    const interval = setInterval(() => {
+      setRemainingTime((prev) => {
+        if (prev <= 0) return 0; // Останавливаем таймер, если время истекло
+        return prev - 0.1; // Уменьшаем время на 0.1 секунды
+      });
+    }, 100);
+
+    return () => clearInterval(interval); // Очищаем интервал при размонтировании или паузе
+  }, [autoplayActive, isReady]);
+
+  // Данные для слайдов
+  const slidesData = [
+    {
+      title: "Подключить интернет",
+      description:
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+      imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+    },
+    {
+      title: "Подключить телевидение",
+      description:
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+      imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+    },
+    {
+      title: "Подключить домофон",
+      description:
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+      imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+    },
+    {
+      title: "Подключить камеры",
+      description:
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+      imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+    },
+  ];
+
   return (
     <div className="sm:block hidden">
+      {/* Основной слайдер */}
       <Swiper
         spaceBetween={20}
         slidesPerView={1}
@@ -35,216 +82,33 @@ const Slider = () => {
         className="main-slider"
         autoplay={{
           delay: 5000,
-          disableOnInteraction: true,
-          pauseOnMouseEnter: true,
+          disableOnInteraction: false, // Разрешаем автоплей даже при взаимодействии
+          pauseOnMouseEnter: true, // При наведении курсора — пауза
         }}
-        onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
-        onAutoplayPause={(swiper) => {
-          setIsPaused(true);
-          setRemainingTime(swiper.autoplay.timeLeft / 1000);
+        onSlideChange={(swiper) => {
+          setActiveIndex(swiper.activeIndex);
         }}
-        onAutoplayResume={() => setIsPaused(false)}
-        onInit={(_) => {
+        onAutoplayPause={() => {
+          setAutoplayActive(false); // Останавливаем таймер
+        }}
+        onAutoplayResume={() => {
+          setAutoplayActive(true); // Возобновляем таймер
+        }}
+        onInit={() => {
           setActiveIndex(0);
-          setIsPaused(false);
-        }}
-        onAutoplayTimeLeft={(_, timeLeft) => {
-          if (isPaused) {
-            setRemainingTime(timeLeft / 1000);
-          }
         }}
       >
-        <SwiperSlide>
-          <div className="py-20 pb-32 flex justify-around items-center">
-            <div className="w-1/2">
-              <h2 className="text-4xl font-bold mb-5">Подключить интернет</h2>
-              <p className="mb-5">
-                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
-                diam nonumy eirmod tempor invidunt ut labore et dolore magna
-                aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum. 
-              </p>
-              <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
-                <div className="flex items-center gap-3 w-72">
-                  <RiSpeedUpFill size={30} />
-                  <span className="text-lg font-medium">
-                    Высокая скорость интернета
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiShieldKeyholeLine size={30} />
-                  <span className="text-lg font-medium">
-                    Надежная защита данных
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <MdOutlineHeadsetMic size={30} />
-                  <span className="text-lg font-medium">
-                    Круглосуточная поддержка
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiMoneyDollarBoxLine size={30} />
-                  <span className="text-lg font-medium">Доступные цены</span>
-                </div>
-              </div>
-              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
-                Подключить
-              </Button>
-            </div>
-            <div className="w-2/5">
-              <Image
-                isBlurred
-                src="https://heroui.com/images/hero-card-complete.jpeg"
-              />
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="py-20 pb-32 flex justify-around items-center">
-            <div className="w-1/2">
-              <h2 className="text-4xl font-bold mb-5">
-                Подключить телевидение
-              </h2>
-              <p className="mb-5">
-                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
-                diam nonumy eirmod tempor invidunt ut labore et dolore magna
-                aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum.
-              </p>
-              <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
-                <div className="flex items-center gap-3 w-72">
-                  <RiSpeedUpFill size={30} />
-                  <span className="text-lg font-medium">
-                    Высокая скорость интернета
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiShieldKeyholeLine size={30} />
-                  <span className="text-lg font-medium">
-                    Надежная защита данных
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <MdOutlineHeadsetMic size={30} />
-                  <span className="text-lg font-medium">
-                    Круглосуточная поддержка
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiMoneyDollarBoxLine size={30} />
-                  <span className="text-lg font-medium">Доступные цены</span>
-                </div>
-              </div>
-              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
-                Подключить
-              </Button>
-            </div>
-            <div className="w-2/5">
-              <Image
-                isBlurred
-                src="https://heroui.com/images/hero-card-complete.jpeg"
-              />
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="py-20 pb-32 flex justify-around items-center">
-            <div className="w-1/2">
-              <h2 className="text-4xl font-bold mb-5">Подключить домофон</h2>
-              <p className="mb-5">
-                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
-                diam nonumy eirmod tempor invidunt ut labore et dolore magna
-                aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum.
-              </p>
-              <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
-                <div className="flex items-center gap-3 w-72">
-                  <RiSpeedUpFill size={30} />
-                  <span className="text-lg font-medium">
-                    Высокая скорость интернета
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiShieldKeyholeLine size={30} />
-                  <span className="text-lg font-medium">
-                    Надежная защита данных
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <MdOutlineHeadsetMic size={30} />
-                  <span className="text-lg font-medium">
-                    Круглосуточная поддержка
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiMoneyDollarBoxLine size={30} />
-                  <span className="text-lg font-medium">Доступные цены</span>
-                </div>
-              </div>
-              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
-                Подключить
-              </Button>
-            </div>
-            <div className="w-2/5">
-              <Image
-                isBlurred
-                src="https://heroui.com/images/hero-card-complete.jpeg"
-              />
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="py-20 pb-32 flex justify-around items-center">
-            <div className="w-1/2">
-              <h2 className="text-4xl font-bold mb-5">Подключить камеры</h2>
-              <p className="mb-5">
-                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
-                diam nonumy eirmod tempor invidunt ut labore et dolore magna
-                aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum.
-              </p>
-              <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
-                <div className="flex items-center gap-3 w-72">
-                  <RiSpeedUpFill size={30} />
-                  <span className="text-lg font-medium">
-                    Высокая скорость интернета
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiShieldKeyholeLine size={30} />
-                  <span className="text-lg font-medium">
-                    Надежная защита данных
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <MdOutlineHeadsetMic size={30} />
-                  <span className="text-lg font-medium">
-                    Круглосуточная поддержка
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 w-72">
-                  <RiMoneyDollarBoxLine size={30} />
-                  <span className="text-lg font-medium">Доступные цены</span>
-                </div>
-              </div>
-              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
-                Подключить
-              </Button>
-            </div>
-            <div className="w-2/5">
-              <Image
-                isBlurred
-                src="https://heroui.com/images/hero-card-complete.jpeg"
-              />
-            </div>
-          </div>
-        </SwiperSlide>
+        {slidesData.map((slide, index) => (
+          <SwiperSlide key={index}>
+            <Slide title={slide.title} description={slide.description} imageUrl={slide.imageUrl} />
+          </SwiperSlide>
+        ))}
       </Swiper>
 
+      {/* Миниатюры */}
       <Swiper
         onSwiper={(swiper) => setThumbsSwiper(swiper)}
-        slidesPerView={5}
+        slidesPerView={6}
         freeMode={true}
         watchSlidesProgress={true}
         spaceBetween={10}
@@ -253,59 +117,26 @@ const Slider = () => {
         className="thumbs-slider"
         style={{ marginTop: "-60px" }}
       >
-        {["Интернет", "Телевидение", "Домофон", "Камеры"].map(
-          (title, index) => (
-            <SwiperSlide key={index}>
-              <div
-                className="hover:scale-105 transition-transform duration-300"
-                style={{
-                  cursor: "pointer",
-                  padding: 10,
-                  borderRadius: 4,
-                  position: "relative",
-                  overflow: "hidden",
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                <span className="text-sm font-medium text-foreground">
-                  {title}
-                </span>
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 3,
-                    left: 0,
-                    height: "3px",
-                    backgroundColor: "lightgray",
-                    width: "100%",
-                    borderRadius: 10,
-                  }}
-                ></div>
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 3,
-                    left: 0,
-                    height: "3px",
-                    borderRadius: 10,
-                    backgroundColor:
-                      activeIndex === index ? "#7828c8" : "bg-background",
-                    width:
-                      isReady && activeIndex === index && !isPaused
-                        ? "100%"
-                        : "0%",
-                    transition:
-                      isReady && activeIndex === index && !isPaused
-                        ? `width ${remainingTime}s linear`
-                        : "none",
-                  }}
-                  key={activeIndex === index ? "active" : "inactive"}
-                ></div>
-              </div>
-            </SwiperSlide>
-          )
-        )}
+        {slidesData.map((slide, index) => (
+          <SwiperSlide key={index}>
+            <div
+              className="hover:scale-105 transition-transform duration-300 flex flex-col items-center justify-center cursor-pointer p-2.5 rounded-md"
+            >
+              <span className="text-sm font-medium text-foreground mb-2">
+                {slide.title}
+              </span>
+              <Progress
+                value={
+                  isReady && activeIndex === index
+                    ? (1 - remainingTime / 5) * 100 // Вычисляем процент прогресса
+                    : 0
+                }
+                color="primary"
+                size="sm"
+              />
+            </div>
+          </SwiperSlide>
+        ))}
       </Swiper>
     </div>
   );

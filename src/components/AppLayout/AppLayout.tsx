@@ -1,10 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Navbar,
   NavbarBrand,
   NavbarContent,
   NavbarItem,
-  Link,
   DropdownTrigger,
   Dropdown,
   DropdownMenu,
@@ -22,6 +21,8 @@ import { RiTelegram2Fill } from "react-icons/ri";
 import { useTheme } from "next-themes";
 import { MdOutlineWbSunny } from "react-icons/md";
 import { FaRegMoon } from "react-icons/fa";
+import { useLocation, Link as RouterLink } from "react-router"; // Импортируем useLocation
+import SupportChat from "../SupportChat/SupportChat";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -30,16 +31,24 @@ interface AppLayoutProps {
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const [activeLink, setActiveLink] = useState<string>("");
+
+  const location = useLocation();
+
+  useEffect(() => {
+    setActiveLink(location.pathname); // Устанавливаем активную ссылку при изменении пути
+    setIsMenuOpen(false);
+  }, [location]);
 
   // Массивы для данных
   const menuItems = [
-    { label: "Интернет", href: "#" },
-    { label: "Телевидение", href: "#" },
-    { label: "Домофон", href: "#" },
-    { label: "Камеры", href: "#" },
-    { label: "Акции", href: "#" },
-    { label: "Новости", href: "#" },
-    { label: "О компания", href: "#" },
+    { label: "Интернет", href: "/internet" },
+    { label: "Телевидение", href: "/tv" },
+    { label: "Домофон", href: "/intercom" },
+    { label: "Камеры", href: "/cameras" },
+    { label: "Акции", href: "/promos" },
+    { label: "Новости", href: "/news" },
+    { label: "О компании", href: "/about" },
   ];
 
   const footerSections = [
@@ -61,15 +70,17 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     <div>
       {/* Верхнее меню */}
       <Navbar height={30} isBordered className="hidden sm:flex">
-      <NavbarContent justify="start"></NavbarContent>
+        <NavbarContent justify="start"></NavbarContent>
         <NavbarContent justify="center">
           <NavbarItem>
-            <Link className="cursor-pointer text-sm">Для клиентов</Link>
+            <RouterLink to="/" className="cursor-pointer text-primary text-sm">
+              Для клиентов
+            </RouterLink>
           </NavbarItem>
           <NavbarItem>
-            <Link className="cursor-pointer text-sm" color="foreground">
+            <RouterLink to="/" className="cursor-pointer text-sm">
               Для бизнеса
-            </Link>
+            </RouterLink>
           </NavbarItem>
         </NavbarContent>
         <NavbarContent justify="end"></NavbarContent>
@@ -84,7 +95,9 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             className="sm:hidden ml-5"
           />
           <NavbarBrand>
-            <p className="font-bold text-4xl text-inherit">ГАЛС</p>
+            <RouterLink to={"/"} className="cursor-pointer">
+              <p className="font-bold text-4xl text-inherit">ГАЛС</p>
+            </RouterLink>
           </NavbarBrand>
         </NavbarContent>
 
@@ -92,16 +105,21 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <NavbarContent className="hidden sm:flex gap-4" justify="center">
           {menuItems.map((item, index) => (
             <NavbarItem key={index}>
-              <Link className="cursor-pointer" color="foreground" href={item.href}>
+              <RouterLink
+                to={item.href}
+                className={`cursor-pointer ${
+                  activeLink === item.href ? "text-primary" : "text-foreground"
+                }`}
+              >
                 {item.label}
-              </Link>
+              </RouterLink>
             </NavbarItem>
           ))}
         </NavbarContent>
 
         {/* Правая часть меню */}
         <NavbarContent as="div" justify="end">
-          <Dropdown placement="bottom-start">
+          <Dropdown>
             <DropdownTrigger>
               <Avatar as="button" className="transition-transform" />
             </DropdownTrigger>
@@ -123,18 +141,29 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <NavbarMenu>
           {menuItems.map((item, index) => (
             <NavbarMenuItem key={index}>
-              <Link className="cursor-pointer" color="foreground" href={item.href}>
+              <RouterLink
+                to={item.href}
+                className="cursor-pointer"
+                style={{
+                  color:
+                    activeLink === item.href
+                      ? "var(--primary-color)"
+                      : "var(--foreground-color)",
+                }}
+              >
                 {item.label}
-              </Link>
+              </RouterLink>
             </NavbarMenuItem>
           ))}
           <NavbarMenuItem className="mt-5">
-            <Link className="cursor-pointer">Для клиентов</Link>
+            <RouterLink to="/clients" className="cursor-pointer">
+              Для клиентов
+            </RouterLink>
           </NavbarMenuItem>
           <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground">
+            <RouterLink to="/business" className="cursor-pointer">
               Для бизнеса
-            </Link>
+            </RouterLink>
           </NavbarMenuItem>
         </NavbarMenu>
       </Navbar>
@@ -188,6 +217,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <div>© Galsnet 2025</div>
         <div>Политика конфиденциальности</div>
       </div>
+      <SupportChat />
     </div>
   );
 };

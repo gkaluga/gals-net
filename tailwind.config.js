@@ -19,7 +19,7 @@ module.exports = {
           extend: "light", // Наследуем значения из светлой темы
           colors: {
             background: "#f4f6f7", // Фоновый цвет
-            subbackground: '#b1b1b1',
+            subbackground: '#e4e4e7',
             foreground: "#2c3e50", // Цвет текста
             primary: {
               "50": "#f4e7ff",
@@ -60,7 +60,7 @@ module.exports = {
           extend: "dark", // Наследуем значения из темной темы
           colors: {
             background: "#121212", // Фоновый цвет (темный)
-            subbackground: '#3f3f46',
+            subbackground: '#27272a',
             foreground: "#ffffff", // Цвет текста (светлый)
             primary: {
               "50": "#f4e7ff",

@@ -103,9 +103,9 @@ const Home = () => {
 
       <motion.div
         ref={refAlert}
-        initial={{ opacity: 0, y: 50 }}
-        animate={inViewAlert ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={inViewAlert ? { opacity: 1, scale: [0.5, 1.01, 1] } : {}}
+        transition={{ duration: 1, ease: "easeOut" }}
       >
         <div className="flex items-center justify-center w-full mt-10">
           <Alert
@@ -177,12 +177,16 @@ const Home = () => {
                   spaceBetween={0}
                   modules={[Scrollbar]}
                   slidesPerView={4}
-                  scrollbar={{ draggable: true, el: ".swiper-scrollbar", hide: false }}
+                  scrollbar={{
+                    draggable: true,
+                    el: ".swiper-scrollbar",
+                    hide: false,
+                  }}
                   className="w-full"
                 >
                   {filteredTariffs.map((tariff, index) => (
                     <SwiperSlide key={index}>
-                      <div className="flex justify-center m-10">
+                      <div className="flex justify-center m-5">
                         <Tariff
                           name={tariff.name}
                           price={tariff.price}
@@ -199,7 +203,9 @@ const Home = () => {
           </AnimatePresence>
         </div>
       </motion.div>
-
+      <h1 className="text-4xl font-bold text-center mb-10">
+        Новости
+      </h1>
       <News />
     </div>
   );
