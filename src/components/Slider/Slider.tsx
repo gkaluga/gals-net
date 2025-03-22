@@ -26,7 +26,7 @@ const Slider = () => {
     return () => clearTimeout(timeout);
   }, []);
   return (
-    <>
+    <div className="sm:block hidden">
       <Swiper
         spaceBetween={20}
         slidesPerView={1}
@@ -88,7 +88,7 @@ const Slider = () => {
                   <span className="text-lg font-medium">Доступные цены</span>
                 </div>
               </div>
-              <Button color="primary" className="text-white w-72" size="lg">
+              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
                 Подключить
               </Button>
             </div>
@@ -110,7 +110,7 @@ const Slider = () => {
                 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
                 diam nonumy eirmod tempor invidunt ut labore et dolore magna
                 aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum. 
+                justo duo dolores et ea rebum.
               </p>
               <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
                 <div className="flex items-center gap-3 w-72">
@@ -136,7 +136,7 @@ const Slider = () => {
                   <span className="text-lg font-medium">Доступные цены</span>
                 </div>
               </div>
-              <Button color="primary" className="text-white w-72" size="lg">
+              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
                 Подключить
               </Button>
             </div>
@@ -156,7 +156,7 @@ const Slider = () => {
                 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
                 diam nonumy eirmod tempor invidunt ut labore et dolore magna
                 aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum. 
+                justo duo dolores et ea rebum.
               </p>
               <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
                 <div className="flex items-center gap-3 w-72">
@@ -182,7 +182,7 @@ const Slider = () => {
                   <span className="text-lg font-medium">Доступные цены</span>
                 </div>
               </div>
-              <Button color="primary" className="text-white w-72" size="lg">
+              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
                 Подключить
               </Button>
             </div>
@@ -202,7 +202,7 @@ const Slider = () => {
                 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
                 diam nonumy eirmod tempor invidunt ut labore et dolore magna
                 aliquyam erat, sed diam voluptua. At vero eos et accusam et
-                justo duo dolores et ea rebum. 
+                justo duo dolores et ea rebum.
               </p>
               <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
                 <div className="flex items-center gap-3 w-72">
@@ -228,7 +228,7 @@ const Slider = () => {
                   <span className="text-lg font-medium">Доступные цены</span>
                 </div>
               </div>
-              <Button color="primary" className="text-white w-72" size="lg">
+              <Button variant="shadow" color="primary" className="text-white w-72" size="lg">
                 Подключить
               </Button>
             </div>
@@ -247,6 +247,7 @@ const Slider = () => {
         slidesPerView={5}
         freeMode={true}
         watchSlidesProgress={true}
+        spaceBetween={10}
         modules={[Thumbs]}
         wrapperClass="flex justify-center"
         className="thumbs-slider"
@@ -256,7 +257,7 @@ const Slider = () => {
           (title, index) => (
             <SwiperSlide key={index}>
               <div
-              className="hover:scale-105 transition-transform duration-300"
+                className="hover:scale-105 transition-transform duration-300"
                 style={{
                   cursor: "pointer",
                   padding: 10,
@@ -273,9 +274,21 @@ const Slider = () => {
                 <div
                   style={{
                     position: "absolute",
-                    bottom: 0,
+                    bottom: 3,
                     left: 0,
                     height: "3px",
+                    backgroundColor: "lightgray",
+                    width: "100%",
+                    borderRadius: 10,
+                  }}
+                ></div>
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 3,
+                    left: 0,
+                    height: "3px",
+                    borderRadius: 10,
                     backgroundColor:
                       activeIndex === index ? "#7828c8" : "bg-background",
                     width:
@@ -294,7 +307,7 @@ const Slider = () => {
           )
         )}
       </Swiper>
-    </>
+    </div>
   );
 };
 

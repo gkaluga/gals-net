@@ -1,149 +1,206 @@
 import Slider from "../../components/Slider/Slider";
-import {
-  Accordion,
-  AccordionItem,
-  Alert,
-  Button,
-  Image,
-  Link,
-} from "@heroui/react";
-import {
-  RiSpeedUpFill,
-  RiShieldKeyholeLine,
-  RiMoneyDollarBoxLine,
-} from "react-icons/ri";
+import { Alert, Button, useDisclosure } from "@heroui/react";
+import "swiper/swiper-bundle.css";
 import { GiWhirlwind, GiWindSlap } from "react-icons/gi";
-import { MdOutlineHeadsetMic } from "react-icons/md";
 import Advantages from "../../components/Advantages/Advantages";
 import Tariff from "../../components/Tariff/Tariff";
+import { AnimatePresence, motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import { useEffect, useRef, useState } from "react";
+import AppModal from "../../components/AppModal/AppModal";
+import QuickConnect from "../../components/QuickConnect/QuickConnect";
+import News from "../../components/News/News";
+import SecondSlider from "../../components/SecondSlider/SecondSlider";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Scrollbar } from "swiper/modules";
 
 const Home = () => {
-  return (
-    <div style={{ maxWidth: "1400px", margin: "50px auto" }}>
-      <Slider />
-      <div className="flex items-center justify-center w-full mt-10">
-        <Alert
-          color="warning"
-          description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. "
-          title="Уведомение о важных технических работах"
-          variant="faded"
-        />
-      </div>
+  const [refAlert, inViewAlert] = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const [refTariffs, inViewTariffs] = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
 
-      <div className="py-10 flex gap-32 justify-between items-center">
-        <div className="w-1/2">
-          <Image
-            isBlurred
-            src="https://heroui.com/images/hero-card-complete.jpeg"
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 });
+  const [selectedType, setSelectedType] = useState<string>("apartment");
+
+  const allTariffs = [
+    {
+      name: "Тариф 1",
+      price: 100,
+      speed: 30,
+      type: "apartment",
+      isIcon: <GiWindSlap color="purple" size={200} />,
+    },
+    { name: "Тариф 2", price: 200, speed: 50, type: "apartment" },
+    { name: "Тариф 3", price: 300, speed: 70, type: "apartment" },
+    {
+      name: "Тариф 4",
+      price: 400,
+      speed: 100,
+      type: "apartment",
+      isIcon: <GiWhirlwind color="purple" size={200} />,
+    },
+    {
+      name: "Тариф 5",
+      price: 100,
+      speed: 40,
+      type: "home",
+      isIcon: <GiWindSlap color="purple" size={200} />,
+    },
+    { name: "Тариф 6", price: 200, speed: 60, type: "home" },
+    { name: "Тариф 7", price: 300, speed: 80, type: "home" },
+    { name: "Тариф 6", price: 200, speed: 60, type: "home" },
+    { name: "Тариф 7", price: 300, speed: 80, type: "home" },
+    {
+      name: "Тариф 8",
+      price: 400,
+      speed: 110,
+      type: "home",
+      isIcon: <GiWhirlwind color="purple" size={200} />,
+    },
+  ];
+
+  const filteredTariffs = allTariffs.filter(
+    (tariff) => tariff.type === selectedType
+  );
+
+  const handleOpenModal = () => {
+    if (buttonRef.current) {
+      const buttonRect = buttonRef.current.getBoundingClientRect();
+      setModalPosition({
+        x: buttonRect.left + buttonRect.width / 2,
+        y: buttonRect.top + buttonRect.height / 2,
+      });
+    }
+    onOpen();
+  };
+
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return (
+    <div
+      className="my-0 mx-auto sm:my-50px mw-1400px"
+      style={{ maxWidth: "1400px" }}
+    >
+      <SecondSlider />
+
+      <Slider />
+
+      <motion.div
+        ref={refAlert}
+        initial={{ opacity: 0, y: 50 }}
+        animate={inViewAlert ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        <div className="flex items-center justify-center w-full mt-10">
+          <Alert
+            color="warning"
+            description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum."
+            title="Уведомление о важных технических работах"
+            variant="flat"
           />
         </div>
-        <div className="w-1/2">
-          <h2 className="text-4xl font-bold mb-5">
-            Кнопка для быстрого подключения
-          </h2>
-          <p className="mb-5">
-            Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-            nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam
-            erat, sed diam voluptua. At vero eos et accusam et justo duo dolores
-            et ea rebum. 
-          </p>
-          <div className="flex flex-row flex-wrap items-center justify-between gap-4 mb-5">
-            <div className="flex items-center gap-3 w-72">
-              <RiSpeedUpFill size={30} />
-              <span className="text-lg font-medium">
-                Высокая скорость интернета
-              </span>
-            </div>
-            <div className="flex items-center gap-3 w-72">
-              <RiShieldKeyholeLine size={30} />
-              <span className="text-lg font-medium">
-                Надежная защита данных
-              </span>
-            </div>
-            <div className="flex items-center gap-3 w-72">
-              <MdOutlineHeadsetMic size={30} />
-              <span className="text-lg font-medium">
-                Круглосуточная поддержка
-              </span>
-            </div>
-            <div className="flex items-center gap-3 w-72">
-              <RiMoneyDollarBoxLine size={30} />
-              <span className="text-lg font-medium">Доступные цены</span>
-            </div>
-          </div>
-          <Button
-            color="primary"
-            variant="shadow"
-            className="text-white w-72"
-            size="lg"
-          >
-            Подключить
-          </Button>
-        </div>
-      </div>
+      </motion.div>
+
+      <QuickConnect handleOpenModal={handleOpenModal} buttonRef={buttonRef} />
+
       <Advantages />
-      <div className="py-10 flex items-center flex-col">
-        <h2 className="text-4xl font-bold mb-5">Тарифы</h2>
-        <div className="flex gap-5 mb-5">
-          <Button color="primary" className="text-white">
-            Для дома
-          </Button>
-          <Button color="primary" variant="bordered">
-            Для квартиры{" "}
-          </Button>
+
+      <AppModal
+        isOpen={isOpen}
+        onClose={onClose}
+        modalPosition={modalPosition}
+      />
+
+      <motion.div
+        ref={refTariffs}
+        initial={{ opacity: 0, y: 50 }}
+        animate={inViewTariffs ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <div className="py-10 flex items-center flex-col">
+          <h2 className="text-4xl font-bold mb-5">Тарифы</h2>
+          <div className="flex gap-5 mb-14">
+            <Button
+              color={selectedType === "home" ? "primary" : "default"}
+              variant={selectedType === "home" ? "solid" : "flat"}
+              onPress={() => setSelectedType("home")}
+            >
+              Для дома
+            </Button>
+            <Button
+              color={selectedType === "apartment" ? "primary" : "default"}
+              variant={selectedType === "apartment" ? "solid" : "flat"}
+              onPress={() => setSelectedType("apartment")}
+            >
+              Для квартиры
+            </Button>
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedType}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="flex flex-col items-center w-full"
+            >
+              {isMobile ? (
+                <div className="flex flex-wrap justify-center gap-6 w-full">
+                  {filteredTariffs.map((tariff, index) => (
+                    <Tariff
+                      key={index}
+                      name={tariff.name}
+                      price={tariff.price}
+                      speed={tariff.speed}
+                      isIcon={tariff.isIcon}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Swiper
+                  spaceBetween={0}
+                  modules={[Scrollbar]}
+                  slidesPerView={4}
+                  scrollbar={{ draggable: true, el: ".swiper-scrollbar", hide: false }}
+                  className="w-full"
+                >
+                  {filteredTariffs.map((tariff, index) => (
+                    <SwiperSlide key={index}>
+                      <div className="flex justify-center m-10">
+                        <Tariff
+                          name={tariff.name}
+                          price={tariff.price}
+                          speed={tariff.speed}
+                          isIcon={tariff.isIcon}
+                        />
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                  <div className="swiper-scrollbar"></div>
+                </Swiper>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <div className="flex gap-10 flex-row">
-          <Tariff
-            name={"Тариф 1"}
-            price={100}
-            speed={30}
-            isIcon={<GiWindSlap color="purple" size={200} />}
-          />
-          <Tariff name={"Тариф 2"} price={200} speed={50} />
-          <Tariff name={"Тариф 3"} price={300} speed={70} />
-          <Tariff
-            name={"Тариф 4"}
-            price={400}
-            speed={100}
-            isIcon={<GiWhirlwind color="purple" size={200} />}
-          />
-        </div>
-      </div>
-      <div className="py-10 flex items-center flex-col">
-        <h2 className="text-4xl font-bold mb-5">Новости</h2>
-        <Accordion selectionMode="multiple" variant="splitted">
-          <AccordionItem
-            key="1"
-            aria-label="Accordion 1"
-            title="Новость про интернет"
-            subtitle="Про интернет"
-          >
-            текст текст текст текст тексттекст текст текст текст текст текст
-            текст
-          </AccordionItem>
-          <AccordionItem
-            key="2"
-            aria-label="Accordion 2"
-            title="Новость про домофон"
-            subtitle="Про домофон"
-          >
-            текст текст текст текст тексттекст текст текст текст текст текст
-            текст
-          </AccordionItem>
-          <AccordionItem
-            key="3"
-            aria-label="Accordion 3"
-            title="Новость про телевидение"
-            subtitle="Про телевидение"
-          >
-            текст текст текст текст тексттекст текст текст текст текст текст
-            текст
-          </AccordionItem>
-        </Accordion>
-        <Link className="mt-5" isExternal showAnchorIcon href="#">
-          Перейти ко всем новостям
-        </Link>
-      </div>
+      </motion.div>
+
+      <News />
     </div>
   );
 };

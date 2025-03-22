@@ -32,7 +32,7 @@ module.exports = {
               "700": "#6b2aa6",
               "800": "#4e1e79",
               "900": "#32134d",
-              foreground: "#000",
+              foreground: "#ffffff",
               DEFAULT: "#a540ff"
             },
             focus: "#9C7DFF", // Цвет фокуса (более светлый оттенок)
@@ -49,6 +49,10 @@ module.exports = {
               medium: "2px", // Средняя толщина границы
               large: "3px", // Большая толщина границы
             },
+          },
+          scrollbar: {
+            'scrollbar-track': 'bg-gray-100 dark:bg-gray-800',
+            'scrollbar-thumb': 'bg-gray-400 dark:bg-gray-500',
           },
         },
         // Темная тема
@@ -86,6 +90,10 @@ module.exports = {
               medium: "2px", // Средняя толщина границы
               large: "3px", // Большая толщина границы
             },
+          },
+          scrollbar: {
+            'scrollbar-track': 'bg-gray-100 dark:bg-gray-800',
+            'scrollbar-thumb': 'bg-gray-400 dark:bg-gray-500',
           },
         },
       },

@@ -40,6 +40,15 @@
 .read-the-docs {
   color: #888;
 } */
+
+.swiper-scrollbar {
+  @apply h-2 rounded-full bg-gray-100 dark:bg-gray-800;
+}
+
+.swiper-scrollbar-drag {
+  @apply h-2 rounded-full bg-gray-400 dark:bg-gray-500;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

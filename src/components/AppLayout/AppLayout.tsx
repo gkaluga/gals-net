@@ -15,12 +15,14 @@ import {
   NavbarMenuItem,
   Divider,
   Switch,
+  Image,
 } from "@heroui/react";
 import { FaVk } from "react-icons/fa";
 import { RiTelegram2Fill } from "react-icons/ri";
 import { useTheme } from "next-themes";
 import { MdOutlineWbSunny } from "react-icons/md";
 import { FaRegMoon } from "react-icons/fa";
+
 interface AppLayoutProps {
   children: React.ReactNode;
 }
@@ -29,10 +31,37 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
 
+  // Массивы для данных
+  const menuItems = [
+    { label: "Интернет", href: "#" },
+    { label: "Телевидение", href: "#" },
+    { label: "Домофон", href: "#" },
+    { label: "Камеры", href: "#" },
+    { label: "Акции", href: "#" },
+    { label: "Новости", href: "#" },
+    { label: "О компания", href: "#" },
+  ];
+
+  const footerSections = [
+    {
+      title: "Услуги",
+      items: ["Интернет", "Телевидение", "Домофоны", "Камеры"],
+    },
+    {
+      title: "Компания",
+      items: ["Акции", "Новости", "О компании"],
+    },
+    {
+      title: "Контакты",
+      items: ["Телефон", "Почта"],
+    },
+  ];
+
   return (
     <div>
-      <Navbar height={30} isBordered>
-        <NavbarContent justify="start"></NavbarContent>
+      {/* Верхнее меню */}
+      <Navbar height={30} isBordered className="hidden sm:flex">
+      <NavbarContent justify="start"></NavbarContent>
         <NavbarContent justify="center">
           <NavbarItem>
             <Link className="cursor-pointer text-sm">Для клиентов</Link>
@@ -45,59 +74,32 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         </NavbarContent>
         <NavbarContent justify="end"></NavbarContent>
       </Navbar>
-      <Navbar
-        height={75}
-        isBordered
-        isMenuOpen={isMenuOpen}
-        onMenuOpenChange={setIsMenuOpen}
-      >
+
+      {/* Основное меню */}
+      <Navbar height={75} isBordered isMenuOpen={isMenuOpen}>
         <NavbarContent>
           <NavbarMenuToggle
+            onPress={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            className="sm:hidden"
+            className="sm:hidden ml-5"
           />
           <NavbarBrand>
             <p className="font-bold text-4xl text-inherit">ГАЛС</p>
           </NavbarBrand>
         </NavbarContent>
 
+        {/* Десктопное меню */}
         <NavbarContent className="hidden sm:flex gap-4" justify="center">
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Интернет
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" aria-current="page" href="#">
-              Телевидение
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Домофон
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Камеры
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Акции
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Новости
-            </Link>
-          </NavbarItem>
-          <NavbarItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              О компании
-            </Link>
-          </NavbarItem>
+          {menuItems.map((item, index) => (
+            <NavbarItem key={index}>
+              <Link className="cursor-pointer" color="foreground" href={item.href}>
+                {item.label}
+              </Link>
+            </NavbarItem>
+          ))}
         </NavbarContent>
+
+        {/* Правая часть меню */}
         <NavbarContent as="div" justify="end">
           <Dropdown placement="bottom-start">
             <DropdownTrigger>
@@ -113,91 +115,55 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             endContent={<MdOutlineWbSunny />}
             size="lg"
             startContent={<FaRegMoon />}
-            onChange={() => setTheme(theme === "dark" ? "light" : "dark")} 
-          >
-          </Switch>
+            onChange={() => setTheme(theme === "dark" ? "light" : "dark")}
+          />
         </NavbarContent>
-        
-        <NavbarMenu className="gals-net">
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Интернет
-            </Link>
+
+        {/* Мобильное меню */}
+        <NavbarMenu>
+          {menuItems.map((item, index) => (
+            <NavbarMenuItem key={index}>
+              <Link className="cursor-pointer" color="foreground" href={item.href}>
+                {item.label}
+              </Link>
+            </NavbarMenuItem>
+          ))}
+          <NavbarMenuItem className="mt-5">
+            <Link className="cursor-pointer">Для клиентов</Link>
           </NavbarMenuItem>
           <NavbarMenuItem>
-            <Link className="cursor-pointer" href="#">
-              Телевидение
-            </Link>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Домофон
-            </Link>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Камеры
-            </Link>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Акции
-            </Link>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              Новости
-            </Link>
-          </NavbarMenuItem>
-          <NavbarMenuItem>
-            <Link className="cursor-pointer" color="foreground" href="#">
-              О компании
+            <Link className="cursor-pointer" color="foreground">
+              Для бизнеса
             </Link>
           </NavbarMenuItem>
         </NavbarMenu>
       </Navbar>
+
+      {/* Основной контент */}
       {children}
+
+      {/* Футер */}
       <Divider orientation="horizontal" className="mb-5" />
-      <div style={{ maxWidth: "1400px", margin: "0px auto" }}>
-        <div className="flex flex-row pb-5">
-          <div className="w-1/5">
-            <img src="" alt="" />
+      <div style={{ maxWidth: "1400px", margin: "0 auto", overflow: "hidden" }}>
+        <div className="flex flex-col sm:flex-row pb-5">
+          <div className="hidden sm:block sm:w-1/5">
+            <Image isBlurred src="./LogoGals.png" />
           </div>
 
-          <div className="w-1/5">
-            <div className="space-y-1">
-              <h4 className="text-medium mb-4 font-bold">Услуги</h4>
+          {footerSections.map((section, index) => (
+            <div key={index} className="w-full sm:w-1/5 p-4 sm:px-0">
+              <div className="space-y-1">
+                <h4 className="text-medium mb-4 font-bold">{section.title}</h4>
+              </div>
+              <div className="flex flex-col space-y-4 text-small">
+                {section.items.map((item, idx) => (
+                  <div key={idx}>{item}</div>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-col space-y-4 text-small">
-              <div>Интернет</div>
-              <div>Телевидение</div>
-              <div>Домофоны</div>
-              <div>Камеры</div>
-            </div>
-          </div>
+          ))}
 
-          <div className="w-1/5">
-            <div className="space-y-1">
-              <h4 className="text-medium mb-4 font-bold">Компания</h4>
-            </div>
-            <div className="flex flex-col space-y-4 text-small">
-              <div>Акции</div>
-              <div>Новости</div>
-              <div>О компании</div>
-            </div>
-          </div>
-
-          <div className="w-1/5">
-            <div className="space-y-1">
-              <h4 className="text-medium mb-4 font-bold">Контакты</h4>
-            </div>
-            <div className="flex flex-col space-y-4 text-small">
-              <div>Телефон</div>
-              <div>Почта</div>
-            </div>
-          </div>
-
-          <div className="w-1/5">
+          <div className="w-full sm:w-1/5 p-4 sm:px-0">
             <div className="space-y-1">
               <h4 className="text-medium mb-4 font-bold">Социальные сети</h4>
             </div>
@@ -212,13 +178,15 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           </div>
         </div>
       </div>
+
+      {/* Нижний блок футера */}
       <Divider orientation="horizontal" className="mb-2" />
       <div
-        className="flex justify-between"
+        className="flex justify-between px-4 sm:px-0"
         style={{ maxWidth: "1400px", margin: "0 auto", paddingBottom: 10 }}
       >
-        <div className="">© Galsnet 2025</div>
-        <div className="">Политика конфиденциальности</div>
+        <div>© Galsnet 2025</div>
+        <div>Политика конфиденциальности</div>
       </div>
     </div>
   );
