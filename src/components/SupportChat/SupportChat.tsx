@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { BsQuestion } from "react-icons/bs";
+
 
 const SupportChat = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
+
+  const toggleChat = () => {
+    setIsChatOpen((prev) => !prev);
+  };
 
   return (
     <>
@@ -14,10 +20,10 @@ const SupportChat = () => {
       >
         <button
           aria-label="Открыть чат с тех. поддержкой"
-          onClick={() => setIsChatOpen(true)}
+          onClick={toggleChat}
           className="bg-primary text-white rounded-xl w-14 h-14 flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors"
         >
-          ?
+          <BsQuestion size={30}/>
         </button>
       </motion.div>
       <AnimatePresence>

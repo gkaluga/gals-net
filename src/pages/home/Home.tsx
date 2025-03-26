@@ -12,7 +12,7 @@ import QuickConnect from "../../components/QuickConnect/QuickConnect";
 import News from "../../components/News/News";
 import SecondSlider from "../../components/SecondSlider/SecondSlider";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Scrollbar } from "swiper/modules";
+import { Navigation, Scrollbar } from "swiper/modules";
 
 const Home = () => {
   const [refAlert, inViewAlert] = useInView({
@@ -137,7 +137,7 @@ const Home = () => {
           <h2 className="text-4xl font-bold mb-5">Тарифы</h2>
           <div className="flex gap-5 mb-14">
             <Button
-              aria-label="Услуги для дома"
+              aria-label="Тарифы для дома"
               color={selectedType === "home" ? "primary" : "default"}
               variant={selectedType === "home" ? "solid" : "flat"}
               onPress={() => setSelectedType("home")}
@@ -145,7 +145,7 @@ const Home = () => {
               Для дома
             </Button>
             <Button
-              aria-label="Услуги для квартиры"
+              aria-label="Тарифы для квартиры"
               color={selectedType === "apartment" ? "primary" : "default"}
               variant={selectedType === "apartment" ? "solid" : "flat"}
               onPress={() => setSelectedType("apartment")}
@@ -177,14 +177,18 @@ const Home = () => {
               ) : (
                 <Swiper
                   spaceBetween={0}
-                  modules={[Scrollbar]}
+                  modules={[Scrollbar, Navigation]}
                   slidesPerView={4}
+                  navigation={{
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                  }}
                   scrollbar={{
                     draggable: true,
                     el: ".swiper-scrollbar",
                     hide: false,
                   }}
-                  className="w-full"
+                  className="w-full !px-8"
                 >
                   {filteredTariffs.map((tariff, index) => (
                     <SwiperSlide key={index}>
@@ -199,15 +203,15 @@ const Home = () => {
                     </SwiperSlide>
                   ))}
                   <div className="swiper-scrollbar"></div>
+                  <div className="swiper-button-prev group !text-[#a540ff]  text-2xl w-9 h-9 flex items-center justify-center transition-all duration-300 hover:!text-[#b561ff]"></div>
+                  <div className="swiper-button-next group !text-[#a540ff]  text-2xl w-9 h-9 flex items-center justify-center transition-all duration-300 hover:!text-[#b561ff]"></div>
                 </Swiper>
               )}
             </motion.div>
           </AnimatePresence>
         </div>
       </motion.div>
-      <h1 className="text-4xl font-bold text-center mb-10">
-        Новости
-      </h1>
+      <h1 className="text-4xl font-bold text-center mb-10">Новости</h1>
       <News />
     </div>
   );

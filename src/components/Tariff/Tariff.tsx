@@ -20,8 +20,8 @@ type TariffType = {
 
 const Tariff: React.FC<TariffType> = ({ name, price, speed, isIcon }) => {
   const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
+    triggerOnce: false,
+    threshold: 0.1,
   });
   const { isOpen, onOpen, onClose } = useDisclosure();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -46,8 +46,8 @@ const Tariff: React.FC<TariffType> = ({ name, price, speed, isIcon }) => {
           scale: 1.05,
           boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)",
         }}
-        initial={{ opacity: 0, y: 100 }}
-        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
+        initial={{ opacity: 0, y: 50 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <Card className="p-5 w-80 bg-background/60 dark:bg-default-100/50 max-w-[610px] relative overflow-hidden">
@@ -61,8 +61,8 @@ const Tariff: React.FC<TariffType> = ({ name, price, speed, isIcon }) => {
           </CardHeader>
           <CardBody>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="my-2">
@@ -74,8 +74,8 @@ const Tariff: React.FC<TariffType> = ({ name, price, speed, isIcon }) => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 5 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <div className="my-2">

@@ -8,6 +8,7 @@ import {
 } from "@heroui/react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { useNavigate } from "react-router";
 
 interface NewsItem {
   id: number;
@@ -88,6 +89,7 @@ const News = () => {
     hidden: { opacity: 0, y: 20 }, // Начальное состояние
     visible: { opacity: 1, y: 0 }, // Конечное состояние
   };
+  const navigate = useNavigate();
 
   return (
     <motion.div
@@ -100,7 +102,7 @@ const News = () => {
       {latestNews.map((news) => (
         <motion.div key={news.id} variants={itemVariants}>
           <Card
-            className="transition-transform scale-95 hover:scale-100 sm:hover:scale-105"
+            className="transition-transform scale-95 hover:scale-100 sm:hover:scale-101"
             shadow="md"
             radius="lg"
           >
@@ -136,7 +138,7 @@ const News = () => {
                   year: "numeric",
                 })}
               </span>
-              <Button aria-label="Читать далее" color="primary" variant="shadow" size="md">
+              <Button onPress={() => navigate(`/news/${news.id}`)} aria-label="Читать далее" color="primary" variant="shadow" size="md">
                 Читать далее
               </Button>
             </CardFooter>

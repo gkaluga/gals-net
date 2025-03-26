@@ -43,7 +43,7 @@ const Slide: React.FC<SlideProps> = ({ title, description, imageUrl }) => {
           Подключить
         </Button>
       </div>
-      <div className="w-2/5">
+      <div className="w-2/5 ">
         <Image isBlurred src={imageUrl} />
       </div>
     </div>

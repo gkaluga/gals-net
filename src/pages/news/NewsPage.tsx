@@ -1,10 +1,8 @@
-import React, { useState } from "react";
-import {
-  Button,
-  Divider,
-} from "@heroui/react";
+import React, { useEffect, useState } from "react";
+import { Button, Divider } from "@heroui/react";
 import { motion } from "framer-motion";
 import News from "../../components/News/News";
+import { useNavigate } from "react-router";
 
 // Определяем интерфейс для новостей
 interface NewsItem {
@@ -63,7 +61,6 @@ const sortedNewsData = [...newsData].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 );
 
-
 const NewsPage: React.FC = () => {
   // Состояние для текущей страницы
   const [currentPage, setCurrentPage] = useState(1);
@@ -75,6 +72,15 @@ const NewsPage: React.FC = () => {
   const currentNews = sortedNewsData.slice(indexOfFirstNews, indexOfLastNews);
 
   // Обработчик изменения страницы
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
+
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
   return (
@@ -101,22 +107,22 @@ const NewsPage: React.FC = () => {
 
         {/* Пагинация */}
         <div className="flex justify-center mt-6 mb-6 space-x-2">
-          {Array.from({ length: Math.ceil(sortedNewsData.length / newsPerPage) }).map(
-            (_, index) => (
-              <button
-                aria-label={`Перейти на страницу ${index + 1}`}
-                key={index + 1}
-                className={`px-4 py-2 rounded-md ${
-                  currentPage === index + 1
-                    ? "bg-primary text-white"
-                    : "bg-white dark:bg-default-100/50 text-default-900 dark:text-gray-400"
-                } transition-colors`}
-                onClick={() => paginate(index + 1)}
-              >
-                {index + 1}
-              </button>
-            )
-          )}
+          {Array.from({
+            length: Math.ceil(sortedNewsData.length / newsPerPage),
+          }).map((_, index) => (
+            <button
+              aria-label={`Перейти на страницу ${index + 1}`}
+              key={index + 1}
+              className={`px-4 py-2 rounded-md ${
+                currentPage === index + 1
+                  ? "bg-primary text-white"
+                  : "bg-white dark:bg-default-100/50 text-default-900 dark:text-gray-400"
+              } transition-colors`}
+              onClick={() => paginate(index + 1)}
+            >
+              {index + 1}
+            </button>
+          ))}
         </div>
 
         {/* Анимированный список новостей */}
@@ -148,9 +154,7 @@ const NewsPage: React.FC = () => {
             >
               {/* Заголовок и дата */}
               <div className="flex justify-between items-center mb-2">
-                <h3 className="text-lg w-2/3 font-semibold">
-                  {news.title}
-                </h3>
+                <h3 className="text-lg w-2/3 font-semibold">{news.title}</h3>
                 <span className="text-sm text-default-400">
                   {new Date(news.date).toLocaleDateString("ru-RU", {
                     day: "numeric",
@@ -170,15 +174,18 @@ const NewsPage: React.FC = () => {
 
               {/* Кнопка для перехода */}
               <div className="flex justify-end">
-                <Button color="primary" variant="shadow" size="md">
+                <Button
+                  onPress={() => navigate(`/news/${news.id}`)}
+                  color="primary"
+                  variant="shadow"
+                  size="md"
+                >
                   Читать новость
                 </Button>
               </div>
             </motion.li>
           ))}
         </motion.ul>
-
-        
       </motion.div>
     </div>
   );
