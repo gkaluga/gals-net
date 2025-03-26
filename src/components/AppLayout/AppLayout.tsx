@@ -90,7 +90,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       <Navbar height={75} isBordered isMenuOpen={isMenuOpen}>
         <NavbarContent>
           <NavbarMenuToggle
-            onPress={() => setIsMenuOpen(!isMenuOpen)}
+            onChange={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             className="sm:hidden ml-5"
           />
@@ -121,7 +121,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <NavbarContent as="div" justify="end">
           <Dropdown>
             <DropdownTrigger>
-              <Avatar as="button" className="transition-transform" />
+              <Avatar as="button" aria-label="Профиль" className="transition-transform" />
             </DropdownTrigger>
             <DropdownMenu aria-label="Profile Actions" variant="flat">
               <DropdownItem key="logout">Log Out</DropdownItem>
@@ -147,7 +147,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 style={{
                   color:
                     activeLink === item.href
-                      ? "var(--primary-color)"
+                      ? "#a540ff"
                       : "var(--foreground-color)",
                 }}
               >
@@ -172,7 +172,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       {children}
 
       {/* Футер */}
-      <Divider orientation="horizontal" className="mb-5" />
+      <Divider orientation="horizontal" className="mb-5 mt-5" />
       <div style={{ maxWidth: "1400px", margin: "0 auto", overflow: "hidden" }}>
         <div className="flex flex-col sm:flex-row pb-5">
           <div className="hidden sm:block sm:w-1/5">

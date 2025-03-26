@@ -88,6 +88,7 @@ const Tariff: React.FC<TariffType> = ({ name, price, speed, isIcon }) => {
           </CardBody>
           <CardFooter>
             <Button
+              aria-label="Подключить"
               ref={buttonRef}
               onPress={handleOpenModal} // Добавляем ссылку на кнопку
               color="primary"

@@ -69,6 +69,7 @@ const AppModal: React.FC<ModalComponentProps> = ({ isOpen, onClose, modalPositio
                   className="text-white"
                   onPress={onClose}
                   variant="shadow"
+                  aria-label="Закрыть модальное окно"
                 >
                   Отправить
                 </Button>

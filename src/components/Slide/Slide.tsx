@@ -34,6 +34,7 @@ const Slide: React.FC<SlideProps> = ({ title, description, imageUrl }) => {
           </div>
         </div>
         <Button
+          aria-label="Подключить"
           variant="shadow"
           color="primary"
           className="text-white w-72"

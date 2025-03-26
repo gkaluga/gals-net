@@ -74,6 +74,7 @@ const QuickConnect: React.FC<{
             </div>
           </motion.div>
           <Button
+            aria-label="Подключить"
             ref={buttonRef}
             onPress={handleOpenModal}
             color="primary"

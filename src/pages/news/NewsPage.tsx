@@ -104,6 +104,7 @@ const NewsPage: React.FC = () => {
           {Array.from({ length: Math.ceil(sortedNewsData.length / newsPerPage) }).map(
             (_, index) => (
               <button
+                aria-label={`Перейти на страницу ${index + 1}`}
                 key={index + 1}
                 className={`px-4 py-2 rounded-md ${
                   currentPage === index + 1

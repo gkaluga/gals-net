@@ -94,7 +94,7 @@ const SecondSlider = () => {
                     <span className="text-lg font-medium">Доступные цены</span>
                   </div>
                 </div>
-                <Button variant="shadow" color="primary" className="text-white w-64">
+                <Button aria-label="Подключить" variant="shadow" color="primary" className="text-white w-64">
                   Подключить
                 </Button>
               </div>

@@ -136,7 +136,7 @@ const News = () => {
                   year: "numeric",
                 })}
               </span>
-              <Button color="primary" variant="shadow" size="md">
+              <Button aria-label="Читать далее" color="primary" variant="shadow" size="md">
                 Читать далее
               </Button>
             </CardFooter>

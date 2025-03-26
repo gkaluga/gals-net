@@ -81,11 +81,11 @@ const Home = () => {
     onOpen();
   };
 
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 1300);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth <= 1300);
     };
 
     window.addEventListener("resize", handleResize);
@@ -137,6 +137,7 @@ const Home = () => {
           <h2 className="text-4xl font-bold mb-5">Тарифы</h2>
           <div className="flex gap-5 mb-14">
             <Button
+              aria-label="Услуги для дома"
               color={selectedType === "home" ? "primary" : "default"}
               variant={selectedType === "home" ? "solid" : "flat"}
               onPress={() => setSelectedType("home")}
@@ -144,6 +145,7 @@ const Home = () => {
               Для дома
             </Button>
             <Button
+              aria-label="Услуги для квартиры"
               color={selectedType === "apartment" ? "primary" : "default"}
               variant={selectedType === "apartment" ? "solid" : "flat"}
               onPress={() => setSelectedType("apartment")}
