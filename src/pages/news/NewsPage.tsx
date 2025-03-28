@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider } from "@heroui/react";
+import { Button, Divider, Pagination } from "@heroui/react";
 import { motion } from "framer-motion";
 import News from "../../components/News/News";
 import { useNavigate } from "react-router";
@@ -62,16 +62,13 @@ const sortedNewsData = [...newsData].sort(
 );
 
 const NewsPage: React.FC = () => {
-  // Состояние для текущей страницы
   const [currentPage, setCurrentPage] = useState(1);
-  const newsPerPage = 3; // Количество новостей на странице
+  const newsPerPage = 3; 
 
-  // Вычисляем индексы для текущей страницы
   const indexOfLastNews = currentPage * newsPerPage;
   const indexOfFirstNews = indexOfLastNews - newsPerPage;
   const currentNews = sortedNewsData.slice(indexOfFirstNews, indexOfLastNews);
 
-  // Обработчик изменения страницы
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,8 +77,6 @@ const NewsPage: React.FC = () => {
       behavior: "smooth",
     });
   }, []);
-
-  const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
   return (
     <div className="my-0 mx-auto sm:my-10 max-w-7xl">
@@ -106,23 +101,14 @@ const NewsPage: React.FC = () => {
         <h2 className="text-3xl font-bold text-center mb-6">Все новости</h2>
 
         {/* Пагинация */}
-        <div className="flex justify-center mt-6 mb-6 space-x-2">
-          {Array.from({
-            length: Math.ceil(sortedNewsData.length / newsPerPage),
-          }).map((_, index) => (
-            <button
-              aria-label={`Перейти на страницу ${index + 1}`}
-              key={index + 1}
-              className={`px-4 py-2 rounded-md ${
-                currentPage === index + 1
-                  ? "bg-primary text-white"
-                  : "bg-white dark:bg-default-100/50 text-default-900 dark:text-gray-400"
-              } transition-colors`}
-              onClick={() => paginate(index + 1)}
-            >
-              {index + 1}
-            </button>
-          ))}
+        <div className="flex justify-center my-8">
+          <Pagination
+            total={Math.ceil(sortedNewsData.length / newsPerPage)} 
+            initialPage={currentPage} 
+            onChange={(page) => setCurrentPage(page)}  
+            color="primary" 
+            size="md"
+          />
         </div>
 
         {/* Анимированный список новостей */}

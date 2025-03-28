@@ -48,6 +48,79 @@
 .swiper-scrollbar-drag {
   @apply h-2 rounded-full bg-gray-400 dark:bg-gray-500;
 }
+.roadmap-card:nth-child(odd) {
+  padding: 30px 0 30px 30px;
+}
+.roadmap-card:nth-child(even) {
+  padding: 30px 30px 30px 0;
+}
+/* Global ::before */
+.roadmap-card::before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  border: solid #a855f7;
+}
+
+.roadmap-card:nth-child(odd)::before {
+  left: 20px;
+  top: -4.5px;
+  bottom: -4.5px;
+  border-width: 5px 0 5px 5px;
+  border-radius: 50px 0 0 50px;
+}
+
+/* Setting the border of top, bottom, right */
+.roadmap-card:nth-child(even)::before {
+  right: 20px;
+  top: 0;
+  bottom: 0;
+  border-width: 5px 5px 5px 0;
+  border-radius: 0 50px 50px 0;
+}
+
+/* Removing the border if it is the first card */
+.roadmap-card:first-child::before {
+  border-top: 0;
+  border-top-left-radius: 0;
+}
+
+/* Removing the border if it is the last card  and it's odd */
+.roadmap-card:last-child:nth-child(odd)::before {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Removing the border if it is the last card  and it's even */
+.roadmap-card:last-child:nth-child(even)::before {
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dot-parent{
+  position: relative;
+}
+
+
+.dot-parent::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 999px;
+  border: 3px solid #a855f7;
+}
+
+.roadmap-card:nth-child(odd) .dot-parent::before {
+  top: 20px;
+  left: -37px;
+}
+
+.roadmap-card:nth-child(even) .dot-parent::before {
+  top: 20px;
+  right: -37px;
+}
 
 @tailwind base;
 @tailwind components;

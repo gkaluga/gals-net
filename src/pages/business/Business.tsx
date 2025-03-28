@@ -1,0 +1,190 @@
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import {
+  Accordion,
+  AccordionItem,
+  Button,
+  Card,
+  CardBody,
+  Input,
+} from "@heroui/react";
+import Advantages from "../../components/Advantages/Advantages";
+import { FaPeopleLine } from "react-icons/fa6";
+import { TbPlugConnected } from "react-icons/tb";
+import { PiHeadsetFill } from "react-icons/pi";
+import { GoGraph } from "react-icons/go";
+import { useRef } from "react";
+
+const Business = () => {
+  const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [ref4, inView4] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const [ref5, inView5] = useInView({ triggerOnce: true, threshold: 0.2 });
+  const myRef = useRef<any>(null);
+
+  const roadmapSteps = [
+    {
+      icon: <FaPeopleLine size={50} />,
+      title: "Консультация",
+      description:
+        "Мы проводим детальную консультацию для выявления ваших потребностей.",
+    },
+    {
+      icon: <TbPlugConnected size={50} />,
+      title: "Подключение",
+      description: "Настройка и подключение услуг в кратчайшие сроки.",
+    },
+    {
+      icon: <PiHeadsetFill size={50} />,
+      title: "Техническая поддержка",
+      description: "Постоянная поддержка и мониторинг работы оборудования.",
+    },
+    {
+      icon: <GoGraph size={50} />,
+      title: "Оптимизация",
+      description: "Анализ и оптимизация решений для повышения эффективности.",
+    },
+  ];
+
+  const scrollToForm = () => {
+    myRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: 'center'
+    });
+  };
+
+  return (
+    <div style={{ maxWidth: "1400px" }} className="py-10 mx-auto">
+      {/* Заголовок страницы */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        className="relative h-[400px] sm:h-[500px] rounded-lg overflow-hidden mb-12"
+        style={{
+          backgroundImage:
+            "url('https://heroui.com/images/hero-card-complete.jpeg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-white">
+          <h1 className="text-4xl sm:text-5xl font-bold text-center mb-4">
+            Решения для вашего бизнеса
+          </h1>
+          <p className="text-lg sm:text-xl text-center mb-6">
+            Мы предлагаем надежные телекоммуникационные решения для
+            корпоративных клиентов.
+          </p>
+          <Button
+            color="primary"
+            onPress={() => scrollToForm()}
+            variant="shadow"
+            size="lg"
+          >
+            Оставить заявку
+          </Button>
+        </div>
+      </motion.div>
+
+      <Advantages />
+
+      <div className="relative mt-10 flex flex-col items-center">
+        <motion.div
+          ref={ref4}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView4 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, staggerChildren: 0.2 }}
+          className="w-full"
+        >
+          {roadmapSteps.map((step, index) => (
+            <div key={index} className={`w-full roadmap-card relative flex`}>
+              <div className="w-full px-5">
+                <div className="dot-parent"></div>
+                <Card className="h-48" shadow="md" radius="lg">
+                  <CardBody className="flex flex-col justify-center items-center">
+                    {step.icon}
+                    <h3 className="text-xl font-semibold text-center">
+                      {step.title}
+                    </h3>
+                    <p className="text-default-600 dark:text-default-400 text-center mt-2">
+                      {step.description}
+                    </p>
+                  </CardBody>
+                </Card>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Форма обратной связи */}
+      <motion.div
+        ref={ref3}
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView3 ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5 }}
+      >
+        <Card ref={myRef} className="p-8 rounded-lg shadow-lg">
+          <h2 className="text-2xl font-bold text-center mb-6">
+            Оставить заявку
+          </h2>
+          <form className="space-y-4">
+            <Input label="Имя" placeholder="Введите ваше имя" />
+            <Input label="Компания" placeholder="Название вашей компании" />
+            <Input
+              label="Телефон"
+              placeholder="Введите номер телефона"
+              type="tel"
+            />
+            <Input label="Email" placeholder="Введите email" type="email" />
+            <Button
+              color="primary"
+              variant="shadow"
+              size="md"
+              className="w-full"
+            >
+              Отправить заявку
+            </Button>
+          </form>
+        </Card>
+      </motion.div>
+      <motion.div
+        ref={ref5}
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView5 ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5 }}
+        className="mt-20"
+      >
+        <h2 className="text-4xl font-bold text-center mb-6">
+          Часто задаваемые вопросы
+        </h2>
+
+        <Accordion className="mt-10" variant="splitted">
+          {[
+            {
+              question: "Как подключить домофон?",
+              answer:
+                "Для подключения домофона свяжитесь с нашими специалистами. Мы поможем вам выбрать подходящее решение.",
+            },
+            {
+              question: "Сколько стоит установка?",
+              answer:
+                "Стоимость установки зависит от выбранной модели домофона. Оставьте заявку для точного расчета.",
+            },
+            {
+              question: "Есть ли гарантия?",
+              answer:
+                "Да, мы предоставляем гарантию на все установленные домофоны и дополнительное оборудование.",
+            },
+          ].map(({ question, answer }, index) => (
+            <AccordionItem key={index} title={question} value={`item-${index}`}>
+              {answer}
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </motion.div>
+    </div>
+  );
+};
+
+export default Business;

@@ -6,6 +6,8 @@ import NewsPage from "./pages/news/NewsPage";
 import Intercom from "./pages/intercom/Intercom";
 import NotFound from "./pages/notFound/NotFound";
 import NewsItem from "./pages/newsItem/NewsItem";
+import About from "./pages/about/About";
+import Business from "./pages/business/Business";
 
 function App() {
   const router = createBrowserRouter([
@@ -38,6 +40,22 @@ function App() {
       element: (
         <AppLayout>
           <Intercom />
+        </AppLayout>
+      ),
+    },
+    {
+      path: "/about",
+      element: (
+        <AppLayout>
+          <About />
+        </AppLayout>
+      ),
+    },
+    {
+      path: "/business",
+      element: (
+        <AppLayout>
+          <Business />
         </AppLayout>
       ),
     },

@@ -78,7 +78,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </RouterLink>
           </NavbarItem>
           <NavbarItem>
-            <RouterLink to="/" className="cursor-pointer text-sm">
+            <RouterLink to="/business" className="cursor-pointer text-sm">
               Для бизнеса
             </RouterLink>
           </NavbarItem>
@@ -124,7 +124,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               <Avatar as="button" aria-label="Профиль" className="transition-transform" />
             </DropdownTrigger>
             <DropdownMenu aria-label="Profile Actions" variant="flat">
-              <DropdownItem key="logout">Log Out</DropdownItem>
+              <DropdownItem key="logout">Войти</DropdownItem>
             </DropdownMenu>
           </Dropdown>
           <Switch
@@ -156,12 +156,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </NavbarMenuItem>
           ))}
           <NavbarMenuItem className="mt-5">
-            <RouterLink to="/clients" className="cursor-pointer">
+            <RouterLink to="/" className="cursor-pointer">
               Для клиентов
             </RouterLink>
           </NavbarMenuItem>
           <NavbarMenuItem>
-            <RouterLink to="/business" className="cursor-pointer">
+            <RouterLink to="/Business" className="cursor-pointer">
               Для бизнеса
             </RouterLink>
           </NavbarMenuItem>

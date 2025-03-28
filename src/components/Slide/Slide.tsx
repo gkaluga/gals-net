@@ -1,6 +1,10 @@
 import React from "react";
-import { RiSpeedUpFill, RiShieldKeyholeLine, RiMoneyDollarBoxLine } from "react-icons/ri";
-import { MdOutlineHeadsetMic } from "react-icons/md";
+
+import { BsSpeedometer2 } from "react-icons/bs";
+import { FaShieldAlt } from "react-icons/fa";
+import { TbHeadset } from "react-icons/tb";
+import { RiMoneyDollarBoxFill } from "react-icons/ri";
+
 import { Button, Image } from "@heroui/react";
 
 interface SlideProps {
@@ -17,19 +21,19 @@ const Slide: React.FC<SlideProps> = ({ title, description, imageUrl }) => {
         <p className="mb-5">{description}</p>
         <div className="flex flex-row flex-wrap items-center gap-4 mb-5">
           <div className="flex items-center gap-3 w-72">
-            <RiSpeedUpFill size={30} />
+            <BsSpeedometer2 size={30} />
             <span className="text-lg font-medium">Высокая скорость интернета</span>
           </div>
           <div className="flex items-center gap-3 w-72">
-            <RiShieldKeyholeLine size={30} />
+            <FaShieldAlt size={30} />
             <span className="text-lg font-medium">Надежная защита данных</span>
           </div>
           <div className="flex items-center gap-3 w-72">
-            <MdOutlineHeadsetMic size={30} />
+            <TbHeadset size={30} />
             <span className="text-lg font-medium">Круглосуточная поддержка</span>
           </div>
           <div className="flex items-center gap-3 w-72">
-            <RiMoneyDollarBoxLine size={30} />
+            <RiMoneyDollarBoxFill size={30} />
             <span className="text-lg font-medium">Доступные цены</span>
           </div>
         </div>

@@ -1,9 +1,8 @@
-import {
-  RiSpeedUpFill,
-  RiShieldKeyholeLine,
-  RiMoneyDollarBoxLine,
-} from "react-icons/ri";
-import { MdOutlineHeadsetMic } from "react-icons/md";
+import { BsSpeedometer2 } from "react-icons/bs";
+import { FaShieldAlt } from "react-icons/fa";
+import { TbHeadset } from "react-icons/tb";
+import { RiMoneyDollarBoxFill } from "react-icons/ri";
+
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 
@@ -21,12 +20,14 @@ const Advantages = () => {
             key="icon"
             initial={{ opacity: 0, scale: 0 }}
             animate={
-              inView ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0]  } : { opacity: 0, scale: 0 }
+              inView
+                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
+                : { opacity: 0, scale: 0 }
             }
             exit={{ opacity: 0, scale: 0 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           >
-            <RiSpeedUpFill size={70} />
+            <BsSpeedometer2 size={70} />
           </motion.div>
           <span className="text-lg font-medium">
             Высокая скорость интернета
@@ -41,12 +42,14 @@ const Advantages = () => {
             key="icon"
             initial={{ opacity: 0, scale: 0 }}
             animate={
-              inView ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0]  } : { opacity: 0, scale: 0 }
+              inView
+                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
+                : { opacity: 0, scale: 0 }
             }
             exit={{ opacity: 0, scale: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
           >
-            <RiShieldKeyholeLine size={70} />
+            <FaShieldAlt size={70} />
           </motion.div>
 
           <span className="text-lg font-medium">Надежная защита данных</span>
@@ -60,12 +63,14 @@ const Advantages = () => {
             key="icon"
             initial={{ opacity: 0, scale: 0 }}
             animate={
-              inView ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0]  } : { opacity: 0, scale: 0 }
+              inView
+                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
+                : { opacity: 0, scale: 0 }
             }
             exit={{ opacity: 0, scale: 0 }}
             transition={{ duration: 1, ease: "easeInOut" }}
           >
-            <MdOutlineHeadsetMic size={70} />
+            <TbHeadset size={70} />
           </motion.div>
 
           <span className="text-lg font-medium">Круглосуточная поддержка</span>
@@ -79,12 +84,14 @@ const Advantages = () => {
             key="icon"
             initial={{ opacity: 0, scale: 0 }}
             animate={
-              inView ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0]  } : { opacity: 0, scale: 0 }
+              inView
+                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
+                : { opacity: 0, scale: 0 }
             }
             exit={{ opacity: 0, scale: 0 }}
             transition={{ duration: 1.2, ease: "easeInOut" }}
           >
-            <RiMoneyDollarBoxLine size={70} />
+            <RiMoneyDollarBoxFill size={70} />
           </motion.div>
           <span className="text-lg font-medium">Доступные цены</span>
           <span className="text-sm font-medium text-center">

@@ -1,10 +1,10 @@
 import { Button, Image } from "@heroui/react";
-import {
-  RiSpeedUpFill,
-  RiShieldKeyholeLine,
-  RiMoneyDollarBoxLine,
-} from "react-icons/ri";
-import { MdOutlineHeadsetMic } from "react-icons/md";
+
+import { BsSpeedometer2 } from "react-icons/bs";
+import { FaShieldAlt } from "react-icons/fa";
+import { TbHeadset } from "react-icons/tb";
+import { RiMoneyDollarBoxFill } from "react-icons/ri";
+
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import React from "react";
@@ -50,25 +50,25 @@ const QuickConnect: React.FC<{
           >
             <div className="flex flex-row flex-wrap items-center justify-between gap-4 mb-5">
               <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
-                <RiSpeedUpFill size={30} />
+                <BsSpeedometer2 size={30} />
                 <span className="text-lg font-medium">
                   Высокая скорость интернета
                 </span>
               </div>
               <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
-                <RiShieldKeyholeLine size={30} />
+                <FaShieldAlt size={30} />
                 <span className="text-lg font-medium">
                   Надежная защита данных
                 </span>
               </div>
               <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
-                <MdOutlineHeadsetMic size={30} />
+                <TbHeadset size={30} />
                 <span className="text-lg font-medium">
                   Круглосуточная поддержка
                 </span>
               </div>
               <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
-                <RiMoneyDollarBoxLine size={30} />
+                <RiMoneyDollarBoxFill size={30} />
                 <span className="text-lg font-medium">Доступные цены</span>
               </div>
             </div>
