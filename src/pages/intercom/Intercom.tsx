@@ -7,6 +7,7 @@ import {
   CardFooter,
   Button,
   Input,
+  Image,
   Accordion,
   AccordionItem,
 } from "@heroui/react";
@@ -30,18 +31,18 @@ const Intercom = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.05,
       },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
+    visible: { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] },
   };
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 mx-auto" style={{ maxWidth: "1400px" }}>
+    <div className="py-10 mx-auto" style={{ maxWidth: "1400px" }}>
       {/* Заголовок страницы */}
       <motion.div
         className="text-center mb-12"
@@ -50,15 +51,57 @@ const Intercom = () => {
         transition={{ duration: 0.5 }}
       >
         <Card
-          className="relative overflow-hidden rounded-xl shadow-lg p-12 h-[400px] flex items-center justify-center sm:h-[500px] bg-cover bg-center"
+          className="relative overflow-hidden rounded-xl shadow-lg p-12 h-[400px] flex flex-row items-center justify-between sm:h-[500px] bg-cover bg-center"
           style={{
-            backgroundImage: "url(https://heroui.com/images/hero-card-complete.jpeg)",
+            backgroundImage:
+              "url(https://heroui.com/images/hero-card-complete.jpeg)",
           }}
         >
           {/* Затемнение фона */}
           <div className="absolute inset-0 bg-black bg-opacity-50"></div>
 
           {/* Контент карточки */}
+          <Card shadow="md" radius="lg" className="p-6 w-1/2 ">
+            <CardHeader className="flex justify-center">
+              <h2 className="text-2xl font-semibold text-center">
+                Оставить заявку
+              </h2>
+            </CardHeader>
+            <CardBody>
+              <form className="space-y-4">
+                <Input
+                  variant="underlined"
+                  label="Имя"
+                  placeholder="Введите ваше имя"
+                  size="lg"
+                />
+                <Input
+                  variant="underlined"
+                  label="Телефон"
+                  placeholder="Введите ваш номер телефона"
+                  type="tel"
+                  size="lg"
+                />
+                <Input
+                  variant="underlined"
+                  label="Email"
+                  placeholder="Введите ваш email"
+                  type="email"
+                  size="lg"
+                />
+              </form>
+            </CardBody>
+            <CardFooter className="flex justify-center">
+              <Button
+                color="primary"
+                variant="shadow"
+                className="w-full"
+                size="md"
+              >
+                Отправить заявку
+              </Button>
+            </CardFooter>
+          </Card>
           <div className="relative z-10 text-white">
             <h1 className="text-4xl sm:text-5xl font-bold mb-4 drop-shadow-md">
               Услуга домофона
@@ -77,41 +120,7 @@ const Intercom = () => {
         initial="hidden"
         animate={inView1 ? "visible" : "hidden"}
         className="mb-12"
-      >
-        <Card shadow="md" radius="lg" className="p-6">
-          <CardHeader>
-            <h2 className="text-2xl font-semibold text-center">
-              Оставить заявку
-            </h2>
-          </CardHeader>
-          <CardBody>
-            <form className="space-y-4">
-              <Input
-                variant="underlined"
-                label="Имя"
-                placeholder="Введите ваше имя"
-              />
-              <Input
-                variant="underlined"
-                label="Телефон"
-                placeholder="Введите ваш номер телефона"
-                type="tel"
-              />
-              <Input
-                variant="underlined"
-                label="Email"
-                placeholder="Введите ваш email"
-                type="email"
-              />
-            </form>
-          </CardBody>
-          <CardFooter className="flex justify-center">
-            <Button color="primary" className="w-full" size="md">
-              Отправить заявку
-            </Button>
-          </CardFooter>
-        </Card>
-      </motion.div>
+      ></motion.div>
 
       {/* 2. Преимущества домофона */}
       <motion.div
@@ -134,18 +143,16 @@ const Intercom = () => {
             { icon: FaVideo, text: "Видеонаблюдение в высоком разрешении" },
             { icon: FaLock, text: "Надежная защита от взломов" },
           ].map(({ icon: Icon, text }, index) => (
-            <motion.div key={index} variants={itemVariants}>
-              <Card
-                shadow="md"
-                radius="lg"
-                className="p-10 flex flex-col h-full items-center"
+            <div className="p-10 flex flex-col gap-5 h-full items-center">
+              <motion.div
+                key={index}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                variants={itemVariants}
               >
-                <Icon size={32} className="mb-2" />
-                <p className="text-default-600 dark:text-default-400 text-center">
-                  {text}
-                </p>
-              </Card>
-            </motion.div>
+                <Icon size={50} className="mb-2" />
+              </motion.div>
+              <p className=" text-center">{text}</p>
+            </div>
           ))}
         </div>
       </motion.div>
@@ -190,6 +197,54 @@ const Intercom = () => {
               </Button>
             </CardFooter>
           </Card>
+        </div>
+      </motion.div>
+
+      <motion.div className="mb-12">
+        <div className="p-6 flex justify-between gap-10">
+          <div className="w-1/2 flex flex-col gap-3">
+            <h3 className="text-3xl font-bold ">
+              Открывайте двери одним касанием — <br/>где бы вы ни находились
+            </h3>
+            <p className="mt-4">
+              Умный домофон позволяет видеть, кто пришел к вам в дверь,
+              разговаривать с посетителями и открывать дверь удаленно через
+              смартфон. Встроенные камеры высокого разрешения и ночное видение
+              обеспечивают круглосуточную защиту вашего дома.
+            </p>
+            <div className="flex flex-row flex-wrap items-center justify-between py-5 gap-5 mb-5">
+              <div className="flex items-center sm:justify-normal justify-center gap-3 w-6/12">
+                <FaUnlockAlt size={30} />
+                <span className="text-lg font-medium">
+                  Доступ через смартфон
+                </span>
+              </div>
+              <div className="flex items-center sm:justify-normal justify-center gap-3 w-5/12">
+                <FaMicrophone size={30} />
+                <span className="text-lg font-medium">
+                  Связь с посетителями
+                </span>
+              </div>
+              <div className="flex items-center sm:justify-normal justify-center gap-3 w-5/12">
+                <FaVideo size={30} />
+                <span className="text-lg font-medium">
+                  Запись видеонаблюдения
+                </span>
+              </div>
+              <div className="flex items-center sm:justify-normal justify-center gap-3 w-5/12">
+                <FaLock size={30} />
+                <span className="text-lg font-medium">Надежная защита</span>
+              </div>
+            </div>
+            <Button color="primary" variant="shadow" onPress={() => window.open("https://domofon.galsnet.ru/", "_blank")}>Перейти</Button>
+          </div>
+          <div className="w-1/2">
+            <Image
+              src="https://heroui.com/images/hero-card-complete.jpeg"
+              alt="Hero Card"
+              className="object-cover"
+            />
+          </div>
         </div>
       </motion.div>
 

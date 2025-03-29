@@ -13,7 +13,7 @@ const Advantages = () => {
 
   return (
     <div className="py-10 flex items-center flex-col">
-      <h1 className="text-4xl font-bold">Преимущества</h1>
+      <h1 className="text-3xl font-bold">Преимущества</h1>
       <div ref={ref} className="mt-16 flex flex-wrap justify-center gap-20">
 
         <div className="flex flex-col items-center gap-3 w-72">

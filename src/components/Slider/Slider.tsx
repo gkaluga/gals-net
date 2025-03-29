@@ -48,26 +48,30 @@ const Slider = () => {
     {
       title: "Подключить интернет",
       description:
-        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+        "Скоростной интернет без сбоев для работы, учебы и развлечений. Подключитесь прямо сейчас и получите первый месяц со скидкой!",
       imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+      url:'/internet'
     },
     {
       title: "Подключить телевидение",
       description:
-        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+        "Более 200 каналов в HD-качестве для всей семьи. Специальные пакеты с любимыми фильмами, спортом и детским контентом.",
       imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+      url:'/tv'
     },
     {
       title: "Подключить домофон",
       description:
-        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+        "Умный домофон с видеонаблюдением и удаленным управлением через смартфон. Безопасность вашего дома под контролем.",
       imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+      url:'/intercom'
     },
     {
       title: "Подключить камеры",
       description:
-        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+        "Профессиональные камеры видеонаблюдения с облачным хранилищем. Защитите свой дом или бизнес от несанкционированного доступа.",
       imageUrl: "https://heroui.com/images/hero-card-complete.jpeg",
+      url:'/cameras'
     },
   ];
 
@@ -100,7 +104,12 @@ const Slider = () => {
       >
         {slidesData.map((slide, index) => (
           <SwiperSlide key={index}>
-            <Slide title={slide.title} description={slide.description} imageUrl={slide.imageUrl} />
+            <Slide
+              title={slide.title}
+              description={slide.description}
+              imageUrl={slide.imageUrl}
+              url={slide.url}
+            />
           </SwiperSlide>
         ))}
       </Swiper>
@@ -119,9 +128,7 @@ const Slider = () => {
       >
         {slidesData.map((slide, index) => (
           <SwiperSlide key={index}>
-            <div
-              className="hover:scale-105 transition-transform duration-300 flex flex-col items-center justify-center cursor-pointer p-2.5 rounded-md"
-            >
+            <div className="hover:scale-105 transition-transform duration-300 flex flex-col items-center justify-center cursor-pointer p-2.5 rounded-md">
               <span className="text-sm font-medium text-foreground mb-2">
                 {slide.title}
               </span>

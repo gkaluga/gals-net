@@ -28,7 +28,7 @@ const About = () => {
   }, []);
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
       {/* Заголовок страницы */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}

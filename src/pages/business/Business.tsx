@@ -129,14 +129,32 @@ const Business = () => {
             Оставить заявку
           </h2>
           <form className="space-y-4">
-            <Input variant="underlined" label="Имя" placeholder="Введите ваше имя" />
-            <Input variant="underlined" label="Компания" placeholder="Название вашей компании" />
-            <Input variant="underlined"
+            <Input
+              variant="underlined"
+              size="lg"
+              label="Имя"
+              placeholder="Введите ваше имя"
+            />
+            <Input
+              variant="underlined"
+              size="lg"
+              label="Компания"
+              placeholder="Название вашей компании"
+            />
+            <Input
+              variant="underlined"
+              size="lg"
               label="Телефон"
               placeholder="Введите номер телефона"
               type="tel"
             />
-            <Input variant="underlined" label="Email" placeholder="Введите email" type="email" />
+            <Input
+              variant="underlined"
+              size="lg"
+              label="Email"
+              placeholder="Введите email"
+              type="email"
+            />
             <Button
               color="primary"
               variant="shadow"
@@ -155,7 +173,7 @@ const Business = () => {
         transition={{ duration: 0.5 }}
         className="mt-20"
       >
-        <h2 className="text-4xl font-bold text-center mb-6">
+        <h2 className="text-3xl font-bold text-center mb-6">
           Часто задаваемые вопросы
         </h2>
 

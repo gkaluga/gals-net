@@ -48,17 +48,20 @@ const AppModal: React.FC<ModalComponentProps> = ({ isOpen, onClose, modalPositio
               <ModalBody>
                 <Input
                   label="Номер телефона"
+                  size="lg"
                   type="tel"
                   variant="underlined"
                   placeholder="Введите свой номер телефона"
                 />
                 <Input
                   label="ФИО"
+                  size="lg"
                   variant="underlined"
                   placeholder="Введите свое ФИО"
                 />
                 <Input
                   label="Адрес"
+                  size="lg"
                   variant="underlined"
                   placeholder="Введите свой адрес"
                 />

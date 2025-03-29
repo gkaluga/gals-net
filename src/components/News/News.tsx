@@ -117,12 +117,12 @@ const News = () => {
             </CardHeader>
 
             {/* Основной контент */}
-            <CardBody className="min-h-[120px]">
-              <h2 className="text-xl font-semibold mb-2 h-14 line-clamp-2">
+            <CardBody className="min-h-[170px] p-5">
+              <h2 className="text-xl font-semibold mb-2 line-clamp-2">
                 {news.title}
               </h2>
               <p
-                className="text-default-500 dark:text-default-400 h-20 line-clamp-3"
+                className="text-default-500 dark:text-default-400 line-clamp-3"
                 title={news.description}
               >
                 {news.description}
@@ -130,7 +130,7 @@ const News = () => {
             </CardBody>
 
             {/* Подвал карточки */}
-            <CardFooter className="flex justify-between items-center">
+            <CardFooter className="flex justify-between items-center p-5">
               <span className="text-sm text-default-400">
                 {new Date(news.date).toLocaleDateString("ru-RU", {
                   day: "numeric",

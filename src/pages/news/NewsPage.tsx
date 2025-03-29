@@ -79,7 +79,7 @@ const NewsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="my-0 mx-auto sm:my-10 max-w-7xl">
+    <div className="my-0 mx-auto sm:my-10 max-w-[1400px]">
       {/* Заголовок страницы */}
       <h1 className="text-4xl font-bold text-center mb-10 mt-10">
         Последние новости

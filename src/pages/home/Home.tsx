@@ -110,7 +110,7 @@ const Home = () => {
         <div className="flex items-center justify-center w-full mt-10">
           <Alert
             color="warning"
-            description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum."
+            description="Для улучшения качества услуг мы проведем плановые технические работы. В это время возможны кратковременные перерывы в работе интернета. Мы приложим все усилия, чтобы минимизировать неудобства."
             title="Уведомление о важных технических работах"
             variant="flat"
           />

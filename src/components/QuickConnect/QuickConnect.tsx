@@ -34,13 +34,11 @@ const QuickConnect: React.FC<{
         </div>
         <div className="w-11/12 sm:w-1/2 flex flex-col sm:items-start items-center">
           <h2 className="text-4xl font-bold mb-5 sm:text-left text-center">
-            Кнопка для быстрого подключения
+            Быстрое подключение за 5 минут
           </h2>
           <p className="mb-5 sm:text-left text-center">
-            Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-            nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam
-            erat, sed diam voluptua. At vero eos et accusam et justo duo dolores
-            et ea rebum.
+            Мы сделаем все за вас: от заявки до настройки оборудования. Просто
+            нажмите кнопку, и мы свяжемся с вами в течение 15 минут.
           </p>
           <motion.div
             ref={refFeatures}

@@ -6,14 +6,19 @@ import { TbHeadset } from "react-icons/tb";
 import { RiMoneyDollarBoxFill } from "react-icons/ri";
 
 import { Button, Image } from "@heroui/react";
+import { useNavigate } from "react-router";
 
 interface SlideProps {
   title: string;
   description: string;
   imageUrl: string;
+  url: string;
 }
 
-const Slide: React.FC<SlideProps> = ({ title, description, imageUrl }) => {
+const Slide: React.FC<SlideProps> = ({ title, description, imageUrl, url }) => {
+
+  const navigate = useNavigate();
+
   return (
     <div className="py-20 pb-32 flex justify-around items-center">
       <div className="w-1/2">
@@ -43,6 +48,7 @@ const Slide: React.FC<SlideProps> = ({ title, description, imageUrl }) => {
           color="primary"
           className="text-white w-72"
           size="lg"
+          onPress={() => navigate(url)}
         >
           Подключить
         </Button>
