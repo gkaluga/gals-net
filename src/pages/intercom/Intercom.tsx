@@ -7,10 +7,6 @@ import {
   CardFooter,
   Button,
   Input,
-  Dropdown,
-  DropdownTrigger,
-  DropdownMenu,
-  DropdownItem,
   Accordion,
   AccordionItem,
 } from "@heroui/react";
@@ -45,7 +41,7 @@ const Intercom = () => {
   };
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="py-10 px-4 sm:px-6 lg:px-8 mx-auto" style={{ maxWidth: "1400px" }}>
       {/* Заголовок страницы */}
       <motion.div
         className="text-center mb-12"
@@ -53,10 +49,25 @@ const Intercom = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="text-4xl sm:text-4xl font-bold mb-4">Услуга домофона</h1>
-        <p className="text-lg sm:text-xl text-default-600 dark:text-default-400">
-          Современные решения для безопасности вашего дома
-        </p>
+        <Card
+          className="relative overflow-hidden rounded-xl shadow-lg p-12 h-[400px] flex items-center justify-center sm:h-[500px] bg-cover bg-center"
+          style={{
+            backgroundImage: "url(https://heroui.com/images/hero-card-complete.jpeg)",
+          }}
+        >
+          {/* Затемнение фона */}
+          <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+
+          {/* Контент карточки */}
+          <div className="relative z-10 text-white">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4 drop-shadow-md">
+              Услуга домофона
+            </h1>
+            <p className="text-lg sm:text-xl font-medium drop-shadow-sm">
+              Современные решения для безопасности вашего дома
+            </p>
+          </div>
+        </Card>
       </motion.div>
 
       {/* 1. Форма для заявки */}
@@ -75,29 +86,23 @@ const Intercom = () => {
           </CardHeader>
           <CardBody>
             <form className="space-y-4">
-              <Input label="Имя" placeholder="Введите ваше имя" />
               <Input
+                variant="underlined"
+                label="Имя"
+                placeholder="Введите ваше имя"
+              />
+              <Input
+                variant="underlined"
                 label="Телефон"
                 placeholder="Введите ваш номер телефона"
                 type="tel"
               />
               <Input
+                variant="underlined"
                 label="Email"
                 placeholder="Введите ваш email"
                 type="email"
               />
-              <Dropdown>
-                <DropdownTrigger>
-                  <Button variant="bordered" className="w-full">
-                    Выберите тип домофона
-                  </Button>
-                </DropdownTrigger>
-                <DropdownMenu aria-label="Выбор типа домофона">
-                  <DropdownItem key="basic">Базовый домофон</DropdownItem>
-                  <DropdownItem key="video">Видеодомофон</DropdownItem>
-                  <DropdownItem key="smart">Умный домофон</DropdownItem>
-                </DropdownMenu>
-              </Dropdown>
             </form>
           </CardBody>
           <CardFooter className="flex justify-center">
@@ -133,9 +138,9 @@ const Intercom = () => {
               <Card
                 shadow="md"
                 radius="lg"
-                className="p-4 flex flex-col h-full items-center"
+                className="p-10 flex flex-col h-full items-center"
               >
-                <Icon size={32} className="text-primary mb-2" />
+                <Icon size={32} className="mb-2" />
                 <p className="text-default-600 dark:text-default-400 text-center">
                   {text}
                 </p>
@@ -158,7 +163,7 @@ const Intercom = () => {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card shadow="md" radius="lg" className="p-6">
-            <FaKey size={48} className="text-primary mx-auto mb-4" />
+            <FaKey size={48} className="mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-center mb-2">
               Ключи для домофона
             </h3>
@@ -166,13 +171,13 @@ const Intercom = () => {
               Надежные ключи для управления доступом.
             </p>
             <CardFooter className="flex justify-center mt-4">
-              <Button color="primary" variant="bordered" size="sm">
+              <Button color="primary" variant="shadow" size="sm">
                 Подробнее
               </Button>
             </CardFooter>
           </Card>
           <Card shadow="md" radius="lg" className="p-6">
-            <FaDesktop size={48} className="text-primary mx-auto mb-4" />
+            <FaDesktop size={48} className="mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-center mb-2">
               Мониторы для домофона
             </h3>
@@ -180,7 +185,7 @@ const Intercom = () => {
               Видеомониторы для удобного контроля входа.
             </p>
             <CardFooter className="flex justify-center mt-4">
-              <Button color="primary" variant="bordered" size="sm">
+              <Button color="primary" variant="shadow" size="sm">
                 Подробнее
               </Button>
             </CardFooter>
@@ -217,8 +222,12 @@ const Intercom = () => {
                 "Да, мы предоставляем гарантию на все установленные домофоны и дополнительное оборудование.",
             },
           ].map(({ question, answer }, index) => (
-            <AccordionItem key={index} title={question} value={`item-${index}`}>
-              {answer}
+            <AccordionItem
+              key={index}
+              title={<h2 className="text-xl">{question}</h2>}
+              value={`item-${index}`}
+            >
+              <p className="text-default-600">{answer}</p>
             </AccordionItem>
           ))}
         </Accordion>

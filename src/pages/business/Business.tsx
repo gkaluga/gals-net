@@ -48,7 +48,7 @@ const Business = () => {
   const scrollToForm = () => {
     myRef.current?.scrollIntoView({
       behavior: "smooth",
-      block: 'center'
+      block: "center",
     });
   };
 
@@ -56,9 +56,9 @@ const Business = () => {
     <div style={{ maxWidth: "1400px" }} className="py-10 mx-auto">
       {/* Заголовок страницы */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
         className="relative h-[400px] sm:h-[500px] rounded-lg overflow-hidden mb-12"
         style={{
           backgroundImage:
@@ -129,14 +129,14 @@ const Business = () => {
             Оставить заявку
           </h2>
           <form className="space-y-4">
-            <Input label="Имя" placeholder="Введите ваше имя" />
-            <Input label="Компания" placeholder="Название вашей компании" />
-            <Input
+            <Input variant="underlined" label="Имя" placeholder="Введите ваше имя" />
+            <Input variant="underlined" label="Компания" placeholder="Название вашей компании" />
+            <Input variant="underlined"
               label="Телефон"
               placeholder="Введите номер телефона"
               type="tel"
             />
-            <Input label="Email" placeholder="Введите email" type="email" />
+            <Input variant="underlined" label="Email" placeholder="Введите email" type="email" />
             <Button
               color="primary"
               variant="shadow"
@@ -162,23 +162,28 @@ const Business = () => {
         <Accordion className="mt-10" variant="splitted">
           {[
             {
-              question: "Как подключить домофон?",
+              question: "Как подключить интернет для бизнеса?",
               answer:
-                "Для подключения домофона свяжитесь с нашими специалистами. Мы поможем вам выбрать подходящее решение.",
+                "Оставьте заявку на сайте или свяжитесь с нашими специалистами. Мы предложим оптимальное решение с учетом ваших потребностей и масштаба бизнеса.",
             },
             {
-              question: "Сколько стоит установка?",
+              question: "Какие тарифы доступны для корпоративных клиентов?",
               answer:
-                "Стоимость установки зависит от выбранной модели домофона. Оставьте заявку для точного расчета.",
+                "Мы предлагаем гибкие тарифные планы, включающие высокоскоростной интернет, IP-телефонию и облачные сервисы. Точные условия зависят от ваших задач.",
             },
             {
-              question: "Есть ли гарантия?",
+              question: "Как быстро можно подключить услуги?",
               answer:
-                "Да, мы предоставляем гарантию на все установленные домофоны и дополнительное оборудование.",
+                "Сроки подключения зависят от выбранного пакета услуг и вашего местоположения. В среднем подключение занимает от 1 до 3 рабочих дней.",
             },
           ].map(({ question, answer }, index) => (
-            <AccordionItem key={index} title={question} value={`item-${index}`}>
-              {answer}
+            <AccordionItem
+              className="mb-2"
+              key={index}
+              title={<h2 className="text-xl">{question}</h2>}
+              value={`item-${index}`}
+            >
+              <p className="text-default-600">{answer}</p>
             </AccordionItem>
           ))}
         </Accordion>

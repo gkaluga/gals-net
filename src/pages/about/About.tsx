@@ -8,8 +8,6 @@ import {
   FaNetworkWired,
   FaBroadcastTower,
   FaServer,
-  FaUsers,
-  FaBuilding,
 } from "react-icons/fa";
 import { useEffect, useState } from "react";
 

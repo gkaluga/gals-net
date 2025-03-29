@@ -15,6 +15,7 @@ const Advantages = () => {
     <div className="py-10 flex items-center flex-col">
       <h1 className="text-4xl font-bold">Преимущества</h1>
       <div ref={ref} className="mt-16 flex flex-wrap justify-center gap-20">
+
         <div className="flex flex-col items-center gap-3 w-72">
           <motion.div
             key="icon"
@@ -33,10 +34,11 @@ const Advantages = () => {
             Высокая скорость интернета
           </span>
           <span className="text-sm font-medium text-center">
-            Для работы и отдыха на всех устройствах в доме даже при большой
-            нагрузке
+            Стабильное соединение для быстрой загрузки, видео и
+            работы без задержек.
           </span>
         </div>
+
         <div className="flex flex-col items-center gap-3 w-72">
           <motion.div
             key="icon"
@@ -51,13 +53,12 @@ const Advantages = () => {
           >
             <FaShieldAlt size={70} />
           </motion.div>
-
           <span className="text-lg font-medium">Надежная защита данных</span>
           <span className="text-sm font-medium text-center">
-            Для работы и отдыха на всех устройствах в доме даже при большой
-            нагрузке
+            Защита от киберугроз и мошенников с помощью современных технологий.
           </span>
         </div>
+
         <div className="flex flex-col items-center gap-3 w-72">
           <motion.div
             key="icon"
@@ -72,13 +73,13 @@ const Advantages = () => {
           >
             <TbHeadset size={70} />
           </motion.div>
-
           <span className="text-lg font-medium">Круглосуточная поддержка</span>
           <span className="text-sm font-medium text-center">
-            Для работы и отдыха на всех устройствах в доме даже при большой
-            нагрузке
+            Готовы помочь в любое время дня и ночи. Решаем проблемы быстро и
+            эффективно.
           </span>
         </div>
+
         <div className="flex flex-col items-center gap-3 w-72">
           <motion.div
             key="icon"
@@ -95,8 +96,8 @@ const Advantages = () => {
           </motion.div>
           <span className="text-lg font-medium">Доступные цены</span>
           <span className="text-sm font-medium text-center">
-            Для работы и отдыха на всех устройствах в доме даже при большой
-            нагрузке
+            Прозрачные тарифы без скрытых комиссий. Подберем решение под любой
+            бюджет.
           </span>
         </div>
       </div>

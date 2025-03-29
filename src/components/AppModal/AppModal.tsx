@@ -50,17 +50,17 @@ const AppModal: React.FC<ModalComponentProps> = ({ isOpen, onClose, modalPositio
                   label="Номер телефона"
                   type="tel"
                   variant="underlined"
-                  placeholder="8 (999) 999-99-99"
+                  placeholder="Введите свой номер телефона"
                 />
                 <Input
                   label="ФИО"
                   variant="underlined"
-                  placeholder="Иванов Иван Иванович"
+                  placeholder="Введите свое ФИО"
                 />
                 <Input
                   label="Адрес"
                   variant="underlined"
-                  placeholder="г. Александров, ул. Ленина, д. 1"
+                  placeholder="Введите свой адрес"
                 />
               </ModalBody>
               <ModalFooter>
