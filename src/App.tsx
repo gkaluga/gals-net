@@ -8,6 +8,7 @@ import NotFound from "./pages/notFound/NotFound";
 import NewsItem from "./pages/newsItem/NewsItem";
 import About from "./pages/about/About";
 import Business from "./pages/business/Business";
+import Promos from "./pages/promos/Promos";
 
 function App() {
   const router = createBrowserRouter([
@@ -56,6 +57,14 @@ function App() {
       element: (
         <AppLayout>
           <Business />
+        </AppLayout>
+      ),
+    },
+    {
+      path: "/promos",
+      element: (
+        <AppLayout>
+          <Promos />
         </AppLayout>
       ),
     },

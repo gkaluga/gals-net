@@ -17,7 +17,7 @@ const Footer = () => {
     {
       title: "Компания",
       items: [
-        { name: "Акции", link: "/actions" },
+        { name: "Акции", link: "/promos" },
         { name: "Новости", link: "/news" },
         { name: "О компании", link: "/about" },
       ],
@@ -32,7 +32,7 @@ const Footer = () => {
       <div style={{ maxWidth: "1400px", margin: "0 auto", overflow: "hidden" }}>
         <div className="flex flex-col sm:flex-row pb-5">
           <div className="hidden sm:block sm:w-1/5">
-            <Image isBlurred src="../../public/LogoGals.png" />
+            <Image isBlurred src="/LogoGals.png" />
           </div>
 
           {footerSections.map((section, index) => (
