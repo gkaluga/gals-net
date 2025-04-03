@@ -13,6 +13,10 @@ import News from "../../components/News/News";
 import SecondSlider from "../../components/SecondSlider/SecondSlider";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar } from "swiper/modules";
+import { BsSpeedometer2 } from "react-icons/bs";
+import { FaShieldAlt } from "react-icons/fa";
+import { TbHeadset } from "react-icons/tb";
+import { RiMoneyDollarBoxFill } from "react-icons/ri";
 
 const Home = () => {
   const [refAlert, inViewAlert] = useInView({
@@ -28,6 +32,37 @@ const Home = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 });
   const [selectedType, setSelectedType] = useState<string>("apartment");
+
+  const advantagesData = [
+    {
+      id: 1,
+      icon: BsSpeedometer2,
+      title: "Высокая скорость интернета",
+      description:
+        "Стабильное соединение для быстрой загрузки, видео и работы без задержек.",
+    },
+    {
+      id: 1,
+      icon: FaShieldAlt,
+      title: "Надежная защита данных",
+      description:
+        "Защита от киберугроз и мошенников с помощью современных технологий.",
+    },
+    {
+      id: 1,
+      icon: TbHeadset,
+      title: "Круглосуточная поддержка",
+      description:
+        "Готовы помочь в любое время дня и ночи. Решаем проблемы быстро и эффективно.",
+    },
+    {
+      id: 1,
+      icon: RiMoneyDollarBoxFill,
+      title: "Доступные цены",
+      description:
+        " Прозрачные тарифы без скрытых комиссий. Подберем решение под любой бюджет.",
+    },
+  ];
 
   const allTariffs = [
     {
@@ -119,7 +154,7 @@ const Home = () => {
 
       <QuickConnect handleOpenModal={handleOpenModal} buttonRef={buttonRef} />
 
-      <Advantages />
+      <Advantages title="Преимущества" items={advantagesData} />
 
       <AppModal
         isOpen={isOpen}
@@ -135,7 +170,7 @@ const Home = () => {
       >
         <div className="py-10 flex items-center flex-col">
           <h2 className="text-4xl font-bold mb-5">Тарифы</h2>
-          <div className="flex gap-5 mb-14">
+          <div className="flex gap-5 mb-7">
             <Button
               aria-label="Тарифы для дома"
               color={selectedType === "home" ? "primary" : "default"}

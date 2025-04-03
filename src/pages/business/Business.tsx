@@ -23,23 +23,27 @@ const Business = () => {
 
   const roadmapSteps = [
     {
-      icon: <FaPeopleLine size={50} />,
+      id: 1,
+      icon: FaPeopleLine,
       title: "Консультация",
       description:
         "Мы проводим детальную консультацию для выявления ваших потребностей.",
     },
     {
-      icon: <TbPlugConnected size={50} />,
+      id: 2,
+      icon: TbPlugConnected,
       title: "Подключение",
       description: "Настройка и подключение услуг в кратчайшие сроки.",
     },
     {
-      icon: <PiHeadsetFill size={50} />,
+      id: 3,
+      icon: PiHeadsetFill,
       title: "Техническая поддержка",
       description: "Постоянная поддержка и мониторинг работы оборудования.",
     },
     {
-      icon: <GoGraph size={50} />,
+      id: 4,
+      icon: GoGraph,
       title: "Оптимизация",
       description: "Анализ и оптимизация решений для повышения эффективности.",
     },
@@ -86,7 +90,7 @@ const Business = () => {
         </div>
       </motion.div>
 
-      <Advantages />
+      <Advantages title="Наши преимущества" items={roadmapSteps} />
 
       <div className="relative mt-10 flex flex-col items-center">
         <motion.div
@@ -96,13 +100,13 @@ const Business = () => {
           transition={{ duration: 0.5, staggerChildren: 0.2 }}
           className="w-full"
         >
-          {roadmapSteps.map((step, index) => (
+          {roadmapSteps.map(({ icon: Icon, ...step }, index) => (
             <div key={index} className={`w-full roadmap-card relative flex`}>
               <div className="w-full px-5">
                 <div className="dot-parent"></div>
                 <Card className="h-48" shadow="md" radius="lg">
                   <CardBody className="flex flex-col justify-center items-center">
-                    {step.icon}
+                    <Icon size={50} />
                     <h3 className="text-xl font-semibold text-center">
                       {step.title}
                     </h3>

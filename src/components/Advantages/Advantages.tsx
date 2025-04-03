@@ -1,105 +1,55 @@
-import { BsSpeedometer2 } from "react-icons/bs";
-import { FaShieldAlt } from "react-icons/fa";
-import { TbHeadset } from "react-icons/tb";
-import { RiMoneyDollarBoxFill } from "react-icons/ri";
-
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 
-const Advantages = () => {
+// Типизация для элемента массива данных
+interface AdvantageItem {
+  id: number;
+  icon: React.ElementType;
+  title: string;
+  description?: string;
+}
+
+// Типизация для props компонента
+interface AdvantagesProps {
+  title: string;
+  items: AdvantageItem[];
+}
+
+const Advantages: React.FC<AdvantagesProps> = ({ title, items }) => {
   const { ref, inView } = useInView({
     threshold: 0.2,
   });
 
   return (
     <div className="py-10 flex items-center flex-col">
-      <h1 className="text-3xl font-bold">Преимущества</h1>
-      <div ref={ref} className="mt-16 flex flex-wrap justify-center gap-20">
+      {/* Заголовок */}
+      <h1 className="text-3xl font-bold">{title}</h1>
 
-        <div className="flex flex-col items-center gap-3 w-72">
-          <motion.div
-            key="icon"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={
-              inView
-                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
-                : { opacity: 0, scale: 0 }
-            }
-            exit={{ opacity: 0, scale: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-          >
-            <BsSpeedometer2 size={70} />
-          </motion.div>
-          <span className="text-lg font-medium">
-            Высокая скорость интернета
-          </span>
-          <span className="text-sm font-medium text-center">
-            Стабильное соединение для быстрой загрузки, видео и
-            работы без задержек.
-          </span>
-        </div>
+      {/* Блок с преимуществами */}
+      <div ref={ref} className="mt-12 flex flex-wrap justify-center gap-20">
+        {items.map(({ id, icon: Icon, title: itemTitle, description }, index) => (
+          <div key={id} className="flex flex-col items-center gap-3 w-72">
+            {/* Анимированная иконка */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={
+                inView
+                  ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
+                  : { opacity: 0, scale: 0 }
+              }
+              exit={{ opacity: 0, scale: 0 }}
+              transition={{ duration: 0.6 + index * 0.2, ease: "easeInOut" }}
+            >
+              <Icon size={50} />
+            </motion.div>
 
-        <div className="flex flex-col items-center gap-3 w-72">
-          <motion.div
-            key="icon"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={
-              inView
-                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
-                : { opacity: 0, scale: 0 }
-            }
-            exit={{ opacity: 0, scale: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-          >
-            <FaShieldAlt size={70} />
-          </motion.div>
-          <span className="text-lg font-medium">Надежная защита данных</span>
-          <span className="text-sm font-medium text-center">
-            Защита от киберугроз и мошенников с помощью современных технологий.
-          </span>
-        </div>
+            {/* Название преимущества */}
+            <span className="text-lg font-medium text-center">{itemTitle}</span>
 
-        <div className="flex flex-col items-center gap-3 w-72">
-          <motion.div
-            key="icon"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={
-              inView
-                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
-                : { opacity: 0, scale: 0 }
-            }
-            exit={{ opacity: 0, scale: 0 }}
-            transition={{ duration: 1, ease: "easeInOut" }}
-          >
-            <TbHeadset size={70} />
-          </motion.div>
-          <span className="text-lg font-medium">Круглосуточная поддержка</span>
-          <span className="text-sm font-medium text-center">
-            Готовы помочь в любое время дня и ночи. Решаем проблемы быстро и
-            эффективно.
-          </span>
-        </div>
-
-        <div className="flex flex-col items-center gap-3 w-72">
-          <motion.div
-            key="icon"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={
-              inView
-                ? { opacity: 1, scale: [0, 1.3, 1], rotate: [0, -5, 5, 0] }
-                : { opacity: 0, scale: 0 }
-            }
-            exit={{ opacity: 0, scale: 0 }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
-          >
-            <RiMoneyDollarBoxFill size={70} />
-          </motion.div>
-          <span className="text-lg font-medium">Доступные цены</span>
-          <span className="text-sm font-medium text-center">
-            Прозрачные тарифы без скрытых комиссий. Подберем решение под любой
-            бюджет.
-          </span>
-        </div>
+            {/* Описание преимущества */}
+            <span className="text-sm font-medium text-center">{description}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
