@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import {
@@ -107,7 +107,7 @@ const Promos = () => {
           <Button
             variant="shadow"
             size="lg"
-            onClick={() => handleOpenModal(bestPromo)}
+            onPress={() => handleOpenModal(bestPromo)}
             className="text-primary-700 hover:text-primary-900 bg-white"
           >
             {bestPromo.buttonText}

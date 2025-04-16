@@ -24,7 +24,6 @@ import Advantages from "../../components/Advantages/Advantages";
 const Intercom = () => {
   const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
 
-  // Анимация появления элементов
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -261,6 +260,7 @@ const Intercom = () => {
             },
           ].map(({ question, answer }, index) => (
             <AccordionItem
+              className="mb-2"
               key={index}
               title={<h2 className="text-xl">{question}</h2>}
               value={`item-${index}`}
