@@ -13,6 +13,7 @@ export default function Profile() {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [twoFAEnabled, setTwoFAEnabled] = useState(false);
+  const [autoPay, setAutoPay] = useState(true);
 
   return (
     <motion.div
@@ -41,6 +42,7 @@ export default function Profile() {
                 onEdit={() => setIsSettingsModalOpen(true)}
                 twoFAEnabled={twoFAEnabled}
                 notificationsEnabled={notificationsEnabled}
+                autoPay={autoPay}
               />
             </div>
           </motion.div>
@@ -78,6 +80,8 @@ export default function Profile() {
         setNotificationsEnabled={setNotificationsEnabled}
         twoFAEnabled={twoFAEnabled}
         setTwoFAEnabled={setTwoFAEnabled}
+        autoPay={autoPay}
+        setAutoPay={setAutoPay}
       />
     </motion.div>
   );

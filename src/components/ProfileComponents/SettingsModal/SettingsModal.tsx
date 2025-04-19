@@ -1,4 +1,13 @@
-import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Switch } from "@heroui/react";
+import {
+  Button,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  Switch,
+} from "@heroui/react";
+import { useEffect, useState } from "react";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -7,6 +16,8 @@ interface SettingsModalProps {
   setNotificationsEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   twoFAEnabled: boolean;
   setTwoFAEnabled: React.Dispatch<React.SetStateAction<boolean>>;
+  autoPay: boolean;
+  setAutoPay: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -16,9 +27,26 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
   setNotificationsEnabled,
   twoFAEnabled,
   setTwoFAEnabled,
+  autoPay,
+  setAutoPay,
 }) => {
+  const [localNotificationsEnabled, setLocalNotificationsEnabled] = useState(notificationsEnabled);
+  const [localTwoFAEnabled, setLocalTwoFAEnabled] = useState(twoFAEnabled);
+  const [localAutoPay, setLocalAutoPay] = useState(autoPay);
+
+  // Синхронизировать локальные значения с внешними при открытии
+  useEffect(() => {
+    if (isOpen) {
+      setLocalNotificationsEnabled(notificationsEnabled);
+      setLocalTwoFAEnabled(twoFAEnabled);
+      setLocalAutoPay(autoPay);
+    }
+  }, [isOpen, notificationsEnabled, twoFAEnabled, autoPay]);
 
   const handleSave = () => {
+    setNotificationsEnabled(localNotificationsEnabled);
+    setTwoFAEnabled(localTwoFAEnabled);
+    setAutoPay(localAutoPay);
     onClose();
   };
 
@@ -30,17 +58,24 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="flex items-center gap-2">
             <span>Уведомления</span>
             <Switch
-              isSelected={notificationsEnabled}
-              onChange={() => setNotificationsEnabled(!notificationsEnabled)}
+              isSelected={localNotificationsEnabled}
+              onChange={() => setLocalNotificationsEnabled((prev) => !prev)}
             />
           </div>
 
-          {/* Переключатель для двухфакторной аутентификации */}
           <div className="flex items-center gap-2">
             <span>Двухфакторная аутентификация</span>
             <Switch
-              isSelected={twoFAEnabled}
-              onChange={() => setTwoFAEnabled(!twoFAEnabled)}
+              isSelected={localTwoFAEnabled}
+              onChange={() => setLocalTwoFAEnabled((prev) => !prev)}
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span>Автоматическая оплата тарифов</span>
+            <Switch
+              isSelected={localAutoPay}
+              onChange={() => setLocalAutoPay((prev) => !prev)}
             />
           </div>
         </ModalBody>

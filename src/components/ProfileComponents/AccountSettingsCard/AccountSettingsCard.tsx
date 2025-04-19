@@ -5,12 +5,14 @@ interface Props {
   notificationsEnabled: boolean;
   twoFAEnabled: boolean;
   onEdit: () => void;
+  autoPay: boolean;
 }
 
 export default function AccountSettingsCard({
   notificationsEnabled,
   twoFAEnabled,
   onEdit,
+  autoPay
 }: Props) {
   return (
     <Card className="p-6 flex justify-between">
@@ -34,6 +36,12 @@ export default function AccountSettingsCard({
           Двухфакторная аутентификация:{" "}
           <Chip variant="flat" color={twoFAEnabled ? "success" : "default"}>
             {twoFAEnabled ? "Включена" : "Отключена"}
+          </Chip>
+        </div>
+        <div>
+          Автоматическая оплата тарифов:{" "}
+          <Chip variant="flat" color={autoPay ? "success" : "default"}>
+            {autoPay ? "Включена" : "Отключена"}
           </Chip>
         </div>
       </div>
