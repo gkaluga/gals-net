@@ -43,21 +43,31 @@ const Header = () => {
   return (
     <>
       {/* Верхнее меню */}
-      <Navbar height={30} isBordered className="hidden sm:flex">
-        <NavbarContent justify="start"></NavbarContent>
+      <Navbar height={30} isBordered className="hidden md:flex">
+        <NavbarContent justify="start" />
         <NavbarContent justify="center">
           <NavbarItem>
-            <RouterLink to="/" className={`cursor-pointer ${activeLink != "/business" ? "text-primary" : "text-foreground"} text-sm`}>
+            <RouterLink
+              to="/"
+              className={`cursor-pointer ${
+                activeLink !== "/business" ? "text-primary" : "text-foreground"
+              } text-sm`}
+            >
               Для клиентов
             </RouterLink>
           </NavbarItem>
           <NavbarItem>
-            <RouterLink to="/business" className={`cursor-pointer ${activeLink === "/business" ? "text-primary" : "text-foreground"} text-sm`}>
+            <RouterLink
+              to="/business"
+              className={`cursor-pointer ${
+                activeLink === "/business" ? "text-primary" : "text-foreground"
+              } text-sm`}
+            >
               Для бизнеса
             </RouterLink>
           </NavbarItem>
         </NavbarContent>
-        <NavbarContent justify="end"></NavbarContent>
+        <NavbarContent justify="end" />
       </Navbar>
 
       {/* Основное меню */}
@@ -66,7 +76,7 @@ const Header = () => {
           <NavbarMenuToggle
             onChange={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            className="sm:hidden ml-5"
+            className="md:hidden ml-5"
           />
           <NavbarBrand>
             <RouterLink to={"/"} className="cursor-pointer">
@@ -76,7 +86,7 @@ const Header = () => {
         </NavbarContent>
 
         {/* Десктопное меню */}
-        <NavbarContent className="hidden sm:flex gap-4" justify="center">
+        <NavbarContent className="hidden md:flex gap-4" justify="center">
           {menuItems.map((item, index) => (
             <NavbarItem key={index}>
               <RouterLink
@@ -95,10 +105,14 @@ const Header = () => {
         <NavbarContent as="div" justify="end">
           <Dropdown>
             <DropdownTrigger>
-              <Avatar as="button" aria-label="Профиль" className="transition-transform" />
+              <Avatar
+                as="button"
+                aria-label="Профиль"
+                className="transition-transform"
+              />
             </DropdownTrigger>
             <DropdownMenu aria-label="Profile Actions" variant="flat">
-              <DropdownItem key="logout">Войти</DropdownItem>
+              <DropdownItem key="login"><RouterLink to="/login">Личный кабинет</RouterLink></DropdownItem>
             </DropdownMenu>
           </Dropdown>
           <Switch
@@ -130,12 +144,12 @@ const Header = () => {
             </NavbarMenuItem>
           ))}
           <NavbarMenuItem className="mt-5">
-            <RouterLink to="/" className="cursor-pointer">
+            <RouterLink to="/" className={`cursor-pointer ${activeLink !== "/business" ? "text-primary" : "text-foreground"}`}>
               Для клиентов
             </RouterLink>
           </NavbarMenuItem>
           <NavbarMenuItem>
-            <RouterLink to="/Business" className="cursor-pointer">
+            <RouterLink to="/business" className={`cursor-pointer ${activeLink === "/business" ? "text-primary" : "text-foreground"}`}>
               Для бизнеса
             </RouterLink>
           </NavbarMenuItem>

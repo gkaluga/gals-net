@@ -24,19 +24,19 @@ const QuickConnect: React.FC<{
       animate={inViewFeatures ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <div className="py-10 flex gap-32 sm:justify-between justify-center items-center">
-        <div className="w-1/2 sm:block hidden">
+      <div className="py-10 flex gap-32 md:justify-between justify-center items-center">
+        <div className="w-1/2 md:block hidden">
           <Image
             isBlurred
             src="https://heroui.com/images/hero-card-complete.jpeg"
             className="w-full h-auto object-cover"
           />
         </div>
-        <div className="w-11/12 sm:w-1/2 flex flex-col sm:items-start items-center">
-          <h2 className="text-4xl font-bold mb-5 sm:text-left text-center">
+        <div className="w-11/12 md:w-1/2 flex flex-col md:items-start items-center">
+          <h2 className="text-4xl font-bold mb-5 md:text-left text-center">
             Быстрое подключение за 5 минут
           </h2>
-          <p className="mb-5 sm:text-left text-center">
+          <p className="mb-5 md:text-left text-center">
             Мы сделаем все за вас: от заявки до настройки оборудования. Просто
             нажмите кнопку, и мы свяжемся с вами в течение 15 минут.
           </p>
@@ -47,25 +47,25 @@ const QuickConnect: React.FC<{
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <div className="flex flex-row flex-wrap items-center justify-between gap-4 mb-5">
-              <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
+              <div className="flex items-center md:justify-normal justify-center gap-3 w-full">
                 <BsSpeedometer2 size={30} />
                 <span className="text-lg font-medium">
                   Высокая скорость интернета
                 </span>
               </div>
-              <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
+              <div className="flex items-center md:justify-normal justify-center gap-3 w-full">
                 <FaShieldAlt size={30} />
                 <span className="text-lg font-medium">
                   Надежная защита данных
                 </span>
               </div>
-              <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
+              <div className="flex items-center md:justify-normal justify-center gap-3 w-full">
                 <TbHeadset size={30} />
                 <span className="text-lg font-medium">
                   Круглосуточная поддержка
                 </span>
               </div>
-              <div className="flex items-center sm:justify-normal justify-center gap-3 w-full">
+              <div className="flex items-center md:justify-normal justify-center gap-3 w-full">
                 <RiMoneyDollarBoxFill size={30} />
                 <span className="text-lg font-medium">Доступные цены</span>
               </div>

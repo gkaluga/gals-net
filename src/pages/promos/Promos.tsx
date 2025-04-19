@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import {
@@ -22,24 +22,32 @@ const Promos = () => {
     threshold: 0.2,
   });
 
-  // Анимация для контейнера
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2, // Задержка между элементами
+        staggerChildren: 0.2, 
       },
     },
   };
 
-  // Анимация для дочерних элементов
   const itemVariants = {
     hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
   };
 
-  // Данные для акций
   const promosData = [
     {
       id: 1,
@@ -79,21 +87,23 @@ const Promos = () => {
     },
   ];
 
-  // Самая выгодная акция (первая в массиве)
   const bestPromo = promosData[0];
 
-  // Состояние для управления модальным окном и выбранной акцией
-  const [selectedPromo, setSelectedPromo] = useState<typeof bestPromo | null>(null);
+  const [selectedPromo, setSelectedPromo] = useState<typeof bestPromo | null>(
+    null
+  );
   const { isOpen, onOpen, onClose } = useDisclosure();
 
-  // Функция для открытия модального окна
-  const handleOpenModal = (promo:any) => {
+  const handleOpenModal = (promo: any) => {
     setSelectedPromo(promo);
     onOpen();
   };
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 mx-auto" style={{ maxWidth: "1400px" }}>
+    <div
+      className="py-10 px-4 sm:px-6 lg:px-8 mx-auto"
+      style={{ maxWidth: "1400px" }}
+    >
       {/* Баннер с самой выгодной акцией */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
@@ -102,7 +112,9 @@ const Promos = () => {
         className="mb-12 rounded-3xl py-6 overflow-hidden shadow-lg bg-gradient-to-r from-primary-500 to-primary-700 text-white"
       >
         <div className="p-8 sm:p-12 flex flex-col items-center justify-center text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">{bestPromo.title}</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
+            {bestPromo.title}
+          </h1>
           <p className="text-lg sm:text-xl mb-6">{bestPromo.description}</p>
           <Button
             variant="shadow"
@@ -123,44 +135,50 @@ const Promos = () => {
         animate={inView ? "visible" : "hidden"}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
       >
-        {promosData.map(({ id, icon: Icon, title, description, buttonText }) => (
-          <motion.div key={id} variants={itemVariants}>
-            <Card shadow="md" radius="lg" className="p-6 h-full flex flex-col justify-between">
-              {/* Иконка */}
-              <div className="flex justify-center items-center w-16 h-16 bg-primary-100 rounded-full mx-auto mb-4">
-                <Icon size={32} className="text-primary-600" />
-              </div>
+        {promosData.map(
+          ({ id, icon: Icon, title, description, buttonText }) => (
+            <motion.div key={id} variants={itemVariants}>
+              <Card
+                shadow="md"
+                radius="lg"
+                className="p-6 h-full flex flex-col justify-between"
+              >
+                {/* Иконка */}
+                <div className="flex justify-center items-center w-16 h-16 bg-primary-100 rounded-full mx-auto mb-4">
+                  <Icon size={32} className="text-primary-600" />
+                </div>
 
-              {/* Заголовок */}
-              <CardHeader className="justify-center">
-                <h3 className="text-xl font-semibold text-gray-800 dark:text-white text-center">
-                  {title}
-                </h3>
-              </CardHeader>
+                {/* Заголовок */}
+                <CardHeader className="justify-center">
+                  <h3 className="text-xl font-semibold text-gray-800 dark:text-white text-center">
+                    {title}
+                  </h3>
+                </CardHeader>
 
-              {/* Описание */}
-              <CardBody>
-                <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
-                  {description}
-                </p>
-              </CardBody>
+                {/* Описание */}
+                <CardBody>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
+                    {description}
+                  </p>
+                </CardBody>
 
-              {/* Кнопка */}
-              <CardFooter className="flex justify-center mt-4">
-                <Button
-                  color="primary"
-                  variant="shadow"
-                  size="md"
-                  onPress={() =>
-                    handleOpenModal({ id, title, description, buttonText })
-                  }
-                >
-                  {buttonText}
-                </Button>
-              </CardFooter>
-            </Card>
-          </motion.div>
-        ))}
+                {/* Кнопка */}
+                <CardFooter className="flex justify-center mt-4">
+                  <Button
+                    color="primary"
+                    variant="shadow"
+                    size="md"
+                    onPress={() =>
+                      handleOpenModal({ id, title, description, buttonText })
+                    }
+                  >
+                    {buttonText}
+                  </Button>
+                </CardFooter>
+              </Card>
+            </motion.div>
+          )
+        )}
       </motion.div>
 
       {/* Модальное окно */}
@@ -179,11 +197,7 @@ const Promos = () => {
                     </p>
                   </ModalBody>
                   <ModalFooter className="flex justify-center">
-                    <Button
-                      color="primary"
-                      variant="shadow"
-                      onPress={onClose}
-                    >
+                    <Button color="primary" variant="shadow" onPress={onClose}>
                       Понятно
                     </Button>
                   </ModalFooter>

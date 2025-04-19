@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Button, Divider, Pagination } from "@heroui/react";
 import { motion } from "framer-motion";
-import News from "../../components/News/News";
+import News from "../../components/GeneralsComponents/News/News";
 import { useNavigate } from "react-router";
 
 // Определяем интерфейс для новостей
@@ -63,7 +63,7 @@ const sortedNewsData = [...newsData].sort(
 
 const NewsPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const newsPerPage = 3; 
+  const newsPerPage = 3;
 
   const indexOfLastNews = currentPage * newsPerPage;
   const indexOfFirstNews = indexOfLastNews - newsPerPage;
@@ -103,10 +103,10 @@ const NewsPage: React.FC = () => {
         {/* Пагинация */}
         <div className="flex justify-center my-8">
           <Pagination
-            total={Math.ceil(sortedNewsData.length / newsPerPage)} 
-            initialPage={currentPage} 
-            onChange={(page) => setCurrentPage(page)}  
-            color="primary" 
+            total={Math.ceil(sortedNewsData.length / newsPerPage)}
+            initialPage={currentPage}
+            onChange={(page) => setCurrentPage(page)}
+            color="primary"
             size="md"
           />
         </div>

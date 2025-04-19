@@ -19,10 +19,18 @@ import {
   FaKey,
   FaDesktop,
 } from "react-icons/fa";
-import Advantages from "../../components/Advantages/Advantages";
+import Advantages from "../../components/GeneralsComponents/Advantages/Advantages";
+import { useEffect } from "react";
 
 const Intercom = () => {
   const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -146,7 +154,7 @@ const Intercom = () => {
               Надежные ключи для управления доступом.
             </p>
             <CardFooter className="flex justify-center mt-4">
-              <Button color="primary" variant="shadow" size="sm">
+              <Button color="primary" variant="shadow" size="md">
                 Подробнее
               </Button>
             </CardFooter>
@@ -160,7 +168,7 @@ const Intercom = () => {
               Видеомониторы для удобного контроля входа.
             </p>
             <CardFooter className="flex justify-center mt-4">
-              <Button color="primary" variant="shadow" size="sm">
+              <Button color="primary" variant="shadow" size="md">
                 Подробнее
               </Button>
             </CardFooter>
@@ -169,9 +177,9 @@ const Intercom = () => {
       </motion.div>
 
       <motion.div className="mb-12">
-        <div className="py-6 flex flex-col sm:flex-row justify-between gap-10">
+        <div className="md:py-6 p-6 flex flex-col md:flex-row justify-between gap-10">
           {/* Левая часть (текст и кнопка) */}
-          <div className="w-full sm:w-1/2 flex flex-col justify-center items-start">
+          <div className="w-full md:w-1/2 flex flex-col justify-center items-start">
             <h3 className="text-3xl font-bold mb-4">
               Открывайте двери одним касанием —
               <br />
@@ -184,32 +192,32 @@ const Intercom = () => {
               обеспечивают круглосуточную защиту вашего дома.
             </p>
             <div className="flex flex-wrap items-center justify-start py-5 gap-5 mb-5">
-              <div className="flex items-center gap-3 w-full sm:w-5/12">
+              <div className="flex items-center gap-3 w-full md:w-5/12">
                 <FaUnlockAlt size={30} />
                 <span className="text-lg font-medium">
                   Доступ через смартфон
                 </span>
               </div>
-              <div className="flex items-center gap-3 w-full sm:w-5/12">
+              <div className="flex items-center gap-3 w-full md:w-5/12">
                 <FaMicrophone size={30} />
                 <span className="text-lg font-medium">
                   Связь с посетителями
                 </span>
               </div>
-              <div className="flex items-center gap-3 w-full sm:w-5/12">
+              <div className="flex items-center gap-3 w-full md:w-5/12">
                 <FaVideo size={30} />
                 <span className="text-lg font-medium">
                   Запись видеонаблюдения
                 </span>
               </div>
-              <div className="flex items-center gap-3 w-full sm:w-5/12">
+              <div className="flex items-center gap-3 w-full md:w-5/12">
                 <FaLock size={30} />
                 <span className="text-lg font-medium">Надежная защита</span>
               </div>
             </div>
             <Button
               color="primary"
-              className="w-full sm:w-72"
+              className="w-full md:w-72"
               variant="shadow"
               onPress={() =>
                 window.open("https://domofon.galsnet.ru/", "_blank")
@@ -220,7 +228,7 @@ const Intercom = () => {
           </div>
 
           {/* Правая часть (изображение) */}
-          <div className="w-full sm:w-1/2 mt-6 sm:mt-0">
+          <div className="w-full md:block hidden sm:w-1/2 mt-6 sm:mt-0">
             <Image
               src="https://heroui.com/images/hero-card-complete.jpeg"
               alt="Hero Card"

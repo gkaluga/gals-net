@@ -1,16 +1,16 @@
-import Slider from "../../components/Slider/Slider";
+import Slider from "../../components/HomeComponents/Slider/Slider";
 import { Alert, Button, useDisclosure } from "@heroui/react";
 import "swiper/swiper-bundle.css";
 import { GiWhirlwind, GiWindSlap } from "react-icons/gi";
-import Advantages from "../../components/Advantages/Advantages";
-import Tariff from "../../components/Tariff/Tariff";
+import Advantages from "../../components/GeneralsComponents/Advantages/Advantages";
+import Tariff from "../../components/HomeComponents/Tariff/Tariff";
 import { AnimatePresence, motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useRef, useState } from "react";
-import AppModal from "../../components/AppModal/AppModal";
-import QuickConnect from "../../components/QuickConnect/QuickConnect";
-import News from "../../components/News/News";
-import SecondSlider from "../../components/SecondSlider/SecondSlider";
+import AppModal from "../../components/GeneralsComponents/AppModal/AppModal";
+import QuickConnect from "../../components/HomeComponents/QuickConnect/QuickConnect";
+import News from "../../components/GeneralsComponents/News/News";
+import SecondSlider from "../../components/HomeComponents/SecondSlider/SecondSlider";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Scrollbar } from "swiper/modules";
 import { BsSpeedometer2 } from "react-icons/bs";
@@ -27,6 +27,13 @@ const Home = () => {
     triggerOnce: true,
     threshold: 0.2,
   });
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
 
   const { isOpen, onOpen, onClose } = useDisclosure();
   const buttonRef = useRef<HTMLButtonElement>(null);

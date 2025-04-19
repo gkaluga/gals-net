@@ -9,7 +9,7 @@ import {
 import { motion } from "framer-motion";
 import React, { useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import AppModal from "../AppModal/AppModal";
+import AppModal from "../../GeneralsComponents/AppModal/AppModal";
 
 type TariffType = {
   name: string;

@@ -8,18 +8,25 @@ import {
   CardBody,
   Input,
 } from "@heroui/react";
-import Advantages from "../../components/Advantages/Advantages";
+import Advantages from "../../components/GeneralsComponents/Advantages/Advantages";
 import { FaPeopleLine } from "react-icons/fa6";
 import { TbPlugConnected } from "react-icons/tb";
 import { PiHeadsetFill } from "react-icons/pi";
 import { GoGraph } from "react-icons/go";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const Business = () => {
   const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.2 });
   const [ref4, inView4] = useInView({ triggerOnce: true, threshold: 0.2 });
   const [ref5, inView5] = useInView({ triggerOnce: true, threshold: 0.2 });
   const myRef = useRef<any>(null);
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
 
   const roadmapSteps = [
     {
@@ -63,15 +70,9 @@ const Business = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative h-[400px] sm:h-[500px] rounded-lg overflow-hidden mb-12"
-        style={{
-          backgroundImage:
-            "url('https://heroui.com/images/hero-card-complete.jpeg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        className="relative h-[300px] sm:h-[400px] rounded-3xl overflow-hidden mb-1 bg-gradient-to-r from-primary-500 to-primary-700"
       >
-        <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-white">
+        <div className="absolute inset-0 flex flex-col justify-center items-center text-white">
           <h1 className="text-4xl sm:text-5xl font-bold text-center mb-4">
             Решения для вашего бизнеса
           </h1>
@@ -80,19 +81,17 @@ const Business = () => {
             корпоративных клиентов.
           </p>
           <Button
-            color="primary"
             onPress={() => scrollToForm()}
             variant="shadow"
             size="lg"
+            className="text-primary-700 hover:text-primary-900 bg-white"
           >
             Оставить заявку
           </Button>
         </div>
       </motion.div>
 
-      <Advantages title="Наши преимущества" items={roadmapSteps} />
-
-      <div className="relative mt-10 flex flex-col items-center">
+      <div className="relative flex flex-col items-center">
         <motion.div
           ref={ref4}
           initial={{ opacity: 0, y: 20 }}
@@ -103,7 +102,7 @@ const Business = () => {
           {roadmapSteps.map(({ icon: Icon, ...step }, index) => (
             <div key={index} className={`w-full roadmap-card relative flex`}>
               <div className="w-full px-5">
-                <div className="dot-parent"></div>
+                <div className="dot-parent" />
                 <Card className="h-48" shadow="md" radius="lg">
                   <CardBody className="flex flex-col justify-center items-center">
                     <Icon size={50} />
@@ -129,7 +128,7 @@ const Business = () => {
         transition={{ duration: 0.5 }}
       >
         <Card ref={myRef} className="p-8 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-bold text-center mb-6">
+          <h2 className="text-3xl font-bold text-center mb-6">
             Оставить заявку
           </h2>
           <form className="space-y-4">
@@ -170,6 +169,9 @@ const Business = () => {
           </form>
         </Card>
       </motion.div>
+
+      <Advantages title="Наши преимущества" items={roadmapSteps} />
+
       <motion.div
         ref={ref5}
         initial={{ opacity: 0, y: 20 }}

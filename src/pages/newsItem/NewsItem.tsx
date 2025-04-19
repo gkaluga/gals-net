@@ -113,7 +113,7 @@ const NewsItem = () => {
           alt={news.title}
           radius="lg"
           isBlurred
-          className="w-full h-auto "
+          className="w-full h-auto"
         />
       </motion.div>
 
