@@ -67,7 +67,7 @@ export default function HistoryTab() {
                   : "bg-default"
               }`}
             />
-            <p className="text-sm text-default-600 dark:text-default-500">
+            <div className="text-sm text-default-600 dark:text-default-500">
               <span className="font-medium">{item.date}</span> — {item.action}{" "}
               {item.sublabel && (
                 <Chip variant="flat" size="sm">
@@ -79,7 +79,7 @@ export default function HistoryTab() {
                   {item.label}
                 </Chip>
               )}
-            </p>
+            </div>
           </div>
         ))}
       </div>

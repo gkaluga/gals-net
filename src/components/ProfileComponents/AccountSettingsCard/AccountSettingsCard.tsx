@@ -24,18 +24,18 @@ export default function AccountSettingsCard({
         </div>
       </div>
       <div className="space-y-2 text-md text-default-600 dark:text-default-500">
-        <p>
+        <div>
           Уведомления:{" "}
           <Chip variant="flat" color={notificationsEnabled ? "success" : "default"}>
             {notificationsEnabled ? "Включены" : "Отключены"}
           </Chip>
-        </p>
-        <p>
+        </div>
+        <div>
           Двухфакторная аутентификация:{" "}
           <Chip variant="flat" color={twoFAEnabled ? "success" : "default"}>
             {twoFAEnabled ? "Включена" : "Отключена"}
           </Chip>
-        </p>
+        </div>
       </div>
       <Button color="primary" onPress={onEdit} variant="shadow" className="mt-4">
         Изменить настройки

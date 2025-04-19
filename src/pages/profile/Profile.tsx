@@ -23,26 +23,52 @@ export default function Profile() {
     >
       <Tabs variant="bordered" radius="lg" className="flex justify-center">
         <Tab title="Профиль">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-            <ProfileInfoCard />
-            <ActiveTariffs />
-          </div>
+          <motion.div
+            key="profile-tab"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+              <ProfileInfoCard />
+              <ActiveTariffs />
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-            <BalanceCard />
-            <AccountSettingsCard
-              onEdit={() => setIsSettingsModalOpen(true)}
-              twoFAEnabled={twoFAEnabled}
-              notificationsEnabled={notificationsEnabled}
-            />
-          </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+              <BalanceCard />
+              <AccountSettingsCard
+                onEdit={() => setIsSettingsModalOpen(true)}
+                twoFAEnabled={twoFAEnabled}
+                notificationsEnabled={notificationsEnabled}
+              />
+            </div>
+          </motion.div>
         </Tab>
 
         <Tab title="История">
-          <HistoryTab />
+          <motion.div
+            key="history-tab"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            <HistoryTab />
+          </motion.div>
         </Tab>
 
-        <Tab title="Платежная система"></Tab>
+        <Tab title="Платежная система">
+          <motion.div
+            key="payment-tab"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Пока пусто */}
+          </motion.div>
+        </Tab>
       </Tabs>
 
       <SettingsModal

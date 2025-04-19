@@ -48,8 +48,8 @@ export default function ActiveTariffs() {
           <div className="mt-4 text-sm text-default-600 dark:text-default-500">
             <Card className="p-4">
               <h3 className="font-semibold text-lg mb-2">Цифровое ТВ+</h3>
-              <p>Стоимость: 150 ₽/мес</p>
-              <p>200 каналов, архив, запись передач</p>
+              <p className="text-default-600 dark:text-default-500">Стоимость: 150 ₽/мес</p>
+              <p className="text-default-600 dark:text-default-500">200 каналов, архив, запись передач</p>
               <Chip variant="flat" className="mt-2 w-fit" color="success">
                 Активен
               </Chip>
@@ -61,8 +61,8 @@ export default function ActiveTariffs() {
           <div className="mt-4 text-sm text-default-600 dark:text-default-500">
             <Card className="p-4">
               <h3 className="font-semibold text-lg mb-2">Умный домофон</h3>
-              <p>Стоимость: 150 ₽/мес</p>
-              <p>архив, доступ через телефон</p>
+              <p className="text-default-600 dark:text-default-500">Стоимость: 150 ₽/мес</p>
+              <p className="text-default-600 dark:text-default-500">архив, доступ через телефон</p>
               <Chip variant="flat" className="mt-2 w-fit" color="success">
                 Активен
               </Chip>
@@ -74,8 +74,8 @@ export default function ActiveTariffs() {
           <div className="mt-4 text-sm text-default-600 dark:text-default-500">
             <Card className="p-4">
               <h3 className="font-semibold text-lg mb-2">Камеры</h3>
-              <p>Стоимость: 150 ₽/мес</p>
-              <p>архив, доступ через телефон</p>
+              <p className="text-default-600 dark:text-default-500">Стоимость: 150 ₽/мес</p>
+              <p className="text-default-600 dark:text-default-500">архив, доступ через телефон</p>
               <Chip variant="flat" className="mt-2 w-fit" color="success">
                 Активен
               </Chip>
