@@ -17,13 +17,14 @@ import {
 import { MdOutlineWbSunny } from "react-icons/md";
 import { FaRegMoon } from "react-icons/fa";
 import { useTheme } from "next-themes";
-import { Link as RouterLink, useLocation } from "react-router";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [activeLink, setActiveLink] = useState<string>("");
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setActiveLink(location.pathname); // Устанавливаем активную ссылку при изменении пути
@@ -112,7 +113,7 @@ const Header = () => {
               />
             </DropdownTrigger>
             <DropdownMenu aria-label="Profile Actions" variant="flat">
-              <DropdownItem key="login"><RouterLink to="/login">Личный кабинет</RouterLink></DropdownItem>
+              <DropdownItem onPress={() => navigate("/login")} key="login">Личный кабинет</DropdownItem>
             </DropdownMenu>
           </Dropdown>
           <Switch

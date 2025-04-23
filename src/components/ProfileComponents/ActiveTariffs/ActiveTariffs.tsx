@@ -3,7 +3,7 @@ import { FiPackage } from "react-icons/fi";
 import { useNavigate } from "react-router";
 
 export default function ActiveTariffs() {
-  
+
   const navigate = useNavigate();
 
   return (
@@ -28,7 +28,7 @@ export default function ActiveTariffs() {
                 <p className="text-sm text-default-600 dark:text-default-500">Скорость: 100 Мбит/с</p>
                 <Chip variant="flat" className="mt-1 w-fit" color="success">Активен</Chip>
               </div>
-              <div className="">
+              <div className="flex flex-col-reverse">
                 <Button size="md" variant='shadow' color='primary' className="mt-2" onPress={() => navigate("/internet")}>
                   Сменить тариф
                 </Button>
@@ -46,7 +46,7 @@ export default function ActiveTariffs() {
                 <p className="text-sm text-default-600 dark:text-default-500">200 каналов, архив, запись передач</p>
                 <Chip variant="flat" className="mt-1 w-fit" color="success">Активен</Chip>
               </div>
-              <div className="">
+              <div className="flex flex-col-reverse">
                 <Button size="md" variant='shadow' color='primary' className="mt-2" onPress={() => navigate("/tv")}>
                   Сменить тариф
                 </Button>
@@ -64,7 +64,7 @@ export default function ActiveTariffs() {
                 <p className="text-sm text-default-600 dark:text-default-500">архив, доступ через телефон</p>
                 <Chip variant="flat" className="mt-1 w-fit" color="success">Активен</Chip>
               </div>
-              <div className="">
+              <div className="flex flex-col-reverse">
                 <Button size="md" variant='shadow' color='primary' className="mt-2" onPress={() => navigate("/intercom")}>
                   Сменить тариф
                 </Button>
@@ -82,7 +82,7 @@ export default function ActiveTariffs() {
                 <p className="text-sm text-default-600 dark:text-default-500">архив, доступ через телефон</p>
                 <Chip variant="flat" className="mt-1 w-fit" color="success">Активен</Chip>
               </div>
-              <div className="">
+              <div className="flex flex-col-reverse">
                 <Button size="md" variant='shadow' color='primary' className="mt-2" onPress={() => navigate("/cameras")}>
                   Сменить тариф
                 </Button>

@@ -14,12 +14,12 @@ export default function BalanceCard() {
         </div>
       </div>
 
-      <div className="text-3xl font-bold text-success-500 mb-2">350 ₽</div>
+      <div className="text-4xl font-bold text-success-500 mb-2">350 ₽</div>
       <Chip color="success" variant="flat" className="w-fit mb-6">
         Оплачен до 30.04.2025
       </Chip>
 
-      <Button variant="shadow" color="primary" className="mt-auto w-full">
+      <Button variant="shadow" color="primary" className="w-full">
         Пополнить
       </Button>
     </Card>

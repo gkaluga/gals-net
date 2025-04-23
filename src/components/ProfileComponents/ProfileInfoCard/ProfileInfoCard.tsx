@@ -45,9 +45,9 @@ export default function ProfileInfoCard() {
             <Image
               src={avatar}
               alt="Avatar"
-              className="w-16 h-16 rounded-full object-cover cursor-pointer"
+              className="w-16 h-16 rounded-medium object-cover cursor-pointer"
             />
-            <div className="absolute inset-0 z-10 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-full flex items-center justify-center cursor-pointer">
+            <div className="absolute inset-0 z-10 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-medium flex items-center justify-center cursor-pointer">
               <FiEdit2 size={20} className="text-white text-sm" />
             </div>
             <input

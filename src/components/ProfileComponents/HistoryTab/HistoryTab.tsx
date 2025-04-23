@@ -51,7 +51,7 @@ export default function HistoryTab() {
         </div>
       </div>
 
-      <div className="space-y-6 border-l border-default-200 dark:border-default-600 pl-4">
+      <div className="space-y-6 border-l border-default-300 dark:border-default-400 pl-4">
         {historyData.map((item, idx) => (
           <div className="relative pl-4" key={idx}>
             <div
